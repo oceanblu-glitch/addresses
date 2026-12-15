@@ -1,0 +1,2317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Directory — Personal Contacts Hub</title>
+
+  <!-- Optional Google Fonts with clean system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       Design Tokens & Theme Variables (Light & Dark Mode)
+       ========================================================================== */
+    :root {
+      --bg-page: #f4f6fb;
+      --bg-gradient-1: rgba(99, 102, 241, 0.08);
+      --bg-gradient-2: rgba(14, 165, 233, 0.08);
+      --bg-surface: rgba(255, 255, 255, 0.84);
+      --bg-surface-solid: #ffffff;
+      --bg-surface-hover: #f8fafc;
+      --bg-subtle: #eef2f7;
+      --bg-input: #ffffff;
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --border-color: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.16);
+
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: rgba(79, 70, 229, 0.1);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.1);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.12);
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06), 0 12px 28px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.18);
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --radius-full: 9999px;
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --transition: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-gradient-1: rgba(99, 102, 241, 0.16);
+      --bg-gradient-2: rgba(14, 165, 233, 0.12);
+      --bg-surface: rgba(19, 28, 49, 0.82);
+      --bg-surface-solid: #131c31;
+      --bg-surface-hover: #1b2844;
+      --bg-subtle: #1a2540;
+      --bg-input: #0f172a;
+
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --border-color: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.25);
+
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --accent-soft: rgba(99, 102, 241, 0.18);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.16);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.16);
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.16);
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    /* ==========================================================================
+       Base & Reset
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(circle at 12% 8%, var(--bg-gradient-1), transparent 38%),
+        radial-gradient(circle at 88% 12%, var(--bg-gradient-2), transparent 40%);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      transition: background-color var(--transition), color var(--transition);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ==========================================================================
+       Layout Container
+       ========================================================================== */
+    .app-shell {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 20px 20px 64px;
+    }
+
+    /* ==========================================================================
+       Header & Stats
+       ========================================================================== */
+    .top-header {
+      background: var(--bg-surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 30;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 18px rgba(79, 70, 229, 0.3);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .brand-subtitle {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .stat-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      font-size: 0.84rem;
+      transition: transform var(--transition), border-color var(--transition), background var(--transition);
+    }
+
+    .stat-pill.clickable {
+      cursor: pointer;
+    }
+
+    .stat-pill.clickable:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .stat-pill.active-filter {
+      background: var(--warning-soft);
+      border-color: var(--warning);
+    }
+
+    .stat-value {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-primary);
+    }
+
+    .stat-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .stat-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       Buttons & Dropdown
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #6366f1);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(79, 70, 229, 0.36);
+      filter: brightness(1.05);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface-solid);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--accent);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-danger:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-icon {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-solid);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+    }
+
+    .btn-icon:hover {
+      color: var(--text-primary);
+      border-color: var(--accent);
+      background: var(--bg-surface-hover);
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      min-width: 245px;
+      background: var(--bg-surface-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      padding: 6px;
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      z-index: 50;
+      animation: fadeSlideDown 150ms ease-out;
+    }
+
+    .dropdown-menu.open {
+      display: flex;
+    }
+
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.87rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      text-align: left;
+      transition: background var(--transition);
+    }
+
+    .dropdown-item:hover {
+      background: var(--bg-subtle);
+    }
+
+    .dropdown-item.highlight {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .dropdown-divider {
+      height: 1px;
+      background: var(--border-color);
+      margin: 4px 6px;
+    }
+
+    /* ==========================================================================
+       Controls Bar (Search, Filters, Sort, View Switcher)
+       ========================================================================== */
+    .controls-panel {
+      background: var(--bg-surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 280px;
+      min-width: 220px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 38px 11px 42px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      font-size: 0.92rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+    }
+
+    .search-clear.visible {
+      display: flex;
+    }
+
+    .controls-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .category-tabs {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      background: var(--bg-surface-solid);
+      color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sort-select {
+      padding: 9px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .sort-select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .view-switcher {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+    }
+
+    .view-btn {
+      width: 34px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      color: var(--text-muted);
+      transition: all var(--transition);
+    }
+
+    .view-btn.active {
+      background: var(--bg-surface-solid);
+      color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .country-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .country-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      font-size: 0.82rem;
+      font-weight: 500;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+
+    .country-pill:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .country-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .country-pill .pill-count {
+      font-size: 0.74rem;
+      padding: 1px 6px;
+      border-radius: var(--radius-full);
+      background: rgba(15, 23, 42, 0.08);
+      font-weight: 600;
+    }
+
+    [data-theme="dark"] .country-pill .pill-count {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .country-pill.active .pill-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .results-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding: 0 4px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .reset-filters-link {
+      color: var(--accent);
+      font-weight: 600;
+      display: none;
+    }
+
+    .reset-filters-link.visible {
+      display: inline-block;
+    }
+
+    /* ==========================================================================
+       Contacts Grid View
+       ========================================================================== */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(335px, 1fr));
+      gap: 18px;
+    }
+
+    .contact-card {
+      background: var(--bg-surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      position: relative;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+    }
+
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      color: #ffffff;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.14);
+      letter-spacing: 0.02em;
+    }
+
+    .card-title-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.03rem;
+      color: var(--text-primary);
+      line-height: 1.25;
+      word-wrap: break-word;
+    }
+
+    .card-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+      font-weight: 500;
+    }
+
+    .fav-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: var(--text-muted);
+      transition: all var(--transition);
+      flex-shrink: 0;
+    }
+
+    .fav-btn:hover {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .fav-btn.active {
+      color: var(--warning);
+      background: var(--warning-soft);
+    }
+
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .badge-country {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+    }
+
+    .badge-cat-family { background: rgba(99, 102, 241, 0.12); color: #4f46e5; }
+    .badge-cat-friends { background: rgba(16, 185, 129, 0.12); color: #059669; }
+    .badge-cat-personal { background: rgba(14, 165, 233, 0.12); color: #0284c7; }
+    .badge-cat-pickup { background: rgba(245, 158, 11, 0.14); color: #d97706; }
+    .badge-cat-other { background: rgba(100, 116, 139, 0.14); color: #475569; }
+
+    [data-theme="dark"] .badge-cat-family { color: #a5b4fc; }
+    [data-theme="dark"] .badge-cat-friends { color: #6ee7b7; }
+    [data-theme="dark"] .badge-cat-personal { color: #7dd3fc; }
+    [data-theme="dark"] .badge-cat-pickup { color: #fcd34d; }
+    [data-theme="dark"] .badge-cat-other { color: #cbd5e1; }
+
+    .card-details {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .detail-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+    }
+
+    .detail-icon {
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .detail-content {
+      flex: 1;
+      min-width: 0;
+      word-break: break-word;
+    }
+
+    .detail-link {
+      color: var(--text-primary);
+      font-weight: 500;
+      transition: color var(--transition);
+    }
+
+    .detail-link:hover {
+      color: var(--accent);
+    }
+
+    .address-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .micro-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent);
+      transition: opacity var(--transition);
+    }
+
+    .micro-link:hover {
+      opacity: 0.8;
+      text-decoration: underline;
+    }
+
+    .copy-mini-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: all var(--transition);
+    }
+
+    .copy-mini-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--accent);
+    }
+
+    .add-email-prompt {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--border-strong);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      transition: all var(--transition);
+    }
+
+    .add-email-prompt:hover {
+      border-style: solid;
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .card-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      transition: all var(--transition);
+    }
+
+    .card-action-btn:hover {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .card-action-btn.delete:hover {
+      color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    /* ==========================================================================
+       Table View
+       ========================================================================== */
+    .table-wrap {
+      background: var(--bg-surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow-x: auto;
+    }
+
+    .contacts-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 920px;
+      font-size: 0.87rem;
+    }
+
+    .contacts-table th {
+      text-align: left;
+      padding: 14px 16px;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-color);
+      font-weight: 700;
+    }
+
+    .contacts-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: middle;
+    }
+
+    .contacts-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .contacts-table tbody tr:hover {
+      background: var(--bg-surface-hover);
+    }
+
+    .table-person {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .table-person .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+    }
+
+    /* ==========================================================================
+       Empty State
+       ========================================================================== */
+    .empty-state {
+      text-align: center;
+      padding: 64px 20px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+    }
+
+    .empty-state h3 {
+      font-family: var(--font-display);
+      color: var(--text-primary);
+      margin: 12px 0 6px;
+      font-size: 1.15rem;
+    }
+
+    /* ==========================================================================
+       Modals (Add/Edit & Delete Confirm)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 150ms ease-out;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg-surface-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 24px;
+      animation: scaleIn 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-card.sm {
+      max-width: 420px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      font-size: 0.9rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .form-input:focus, .form-select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      cursor: pointer;
+      user-select: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .checkbox-row input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    /* ==========================================================================
+       Toast Notifications
+       ========================================================================== */
+    .toast-container {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 200;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-solid);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.87rem;
+      font-weight: 500;
+      animation: slideUp 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .toast-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--success);
+      flex-shrink: 0;
+    }
+
+    .toast.warning .toast-dot { background: var(--warning); }
+    .toast.danger .toast-dot { background: var(--danger); }
+
+    /* ==========================================================================
+       Animations & Responsive
+       ========================================================================== */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      .app-shell { padding: 14px 14px 56px; }
+      .top-header { padding: 16px; }
+      .contacts-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .toast-container { left: 14px; right: 14px; bottom: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== Top Header ==================== -->
+    <header class="top-header">
+      <div class="brand-group">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Contact Directory</h1>
+          <p class="brand-subtitle">Personal Contacts &amp; Addresses Hub</p>
+        </div>
+      </div>
+
+      <div class="stats-row" aria-label="Directory statistics">
+        <div class="stat-pill">
+          <span class="stat-dot" style="background: var(--accent);"></span>
+          <span class="stat-value" id="statTotal">0</span>
+          <span class="stat-label">Contacts</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-dot" style="background: var(--success);"></span>
+          <span class="stat-value" id="statCountries">0</span>
+          <span class="stat-label">Countries</span>
+        </div>
+        <button type="button" class="stat-pill clickable" id="statMissingEmailBtn" title="Click to filter contacts missing an email">
+          <span class="stat-dot" style="background: var(--warning);"></span>
+          <span class="stat-value" id="statMissingEmails">0</span>
+          <span class="stat-label">Missing Emails</span>
+        </button>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary" id="addContactBtn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          Add Contact
+        </button>
+
+        <div class="dropdown">
+          <button type="button" class="btn btn-secondary" id="dataToolsBtn" aria-haspopup="true" aria-expanded="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+            </svg>
+            Data
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+          <div class="dropdown-menu" id="dataToolsMenu" role="menu">
+            <button type="button" class="dropdown-item highlight" id="downloadHtmlBtn" role="menuitem">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download Updated HTML
+            </button>
+            <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-item" id="exportJsonBtn" role="menuitem">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+              </svg>
+              Export JSON
+            </button>
+            <button type="button" class="dropdown-item" id="importJsonBtn" role="menuitem">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              Import JSON
+            </button>
+            <button type="button" class="dropdown-item" id="exportCsvBtn" role="menuitem">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/>
+              </svg>
+              Export CSV
+            </button>
+          </div>
+          <input type="file" id="importJsonFile" accept=".json,application/json" style="display:none" />
+        </div>
+
+        <button type="button" class="btn-icon" id="themeToggleBtn" title="Toggle Light / Dark mode" aria-label="Toggle theme">
+          <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== Controls Bar ==================== -->
+    <section class="controls-panel" aria-label="Search and filter contacts">
+      <div class="controls-top">
+        <div class="search-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="text" id="searchInput" class="search-input" placeholder="Search name, address, city, country, phone, email, notes..." autocomplete="off" />
+          <button type="button" id="searchClearBtn" class="search-clear" aria-label="Clear search">&times;</button>
+        </div>
+
+        <div class="controls-right">
+          <div class="category-tabs" id="categoryTabs" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="all" role="tab">All</button>
+            <button type="button" class="tab-btn" data-tab="favorites" role="tab">Favorites</button>
+            <button type="button" class="tab-btn" data-tab="people" role="tab">People</button>
+            <button type="button" class="tab-btn" data-tab="pickup" role="tab">Pickup Locations</button>
+          </div>
+
+          <select id="sortSelect" class="sort-select" aria-label="Sort contacts">
+            <option value="name-asc">Sort: Name (A–Z)</option>
+            <option value="name-desc">Sort: Name (Z–A)</option>
+            <option value="country">Sort: Country</option>
+            <option value="recent">Sort: Recently Added</option>
+          </select>
+
+          <div class="view-switcher" role="group" aria-label="View mode">
+            <button type="button" class="view-btn active" id="gridViewBtn" title="Grid View" aria-label="Grid View">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
+              </svg>
+            </button>
+            <button type="button" class="view-btn" id="tableViewBtn" title="Table View" aria-label="Table View">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="country-pills" id="countryPills" aria-label="Filter by country"></div>
+    </section>
+
+    <!-- ==================== Results Info ==================== -->
+    <div class="results-meta">
+      <span id="resultsCountText">Showing 0 contacts</span>
+      <button type="button" id="resetFiltersBtn" class="reset-filters-link">Reset all filters</button>
+    </div>
+
+    <!-- ==================== Contacts Container ==================== -->
+    <main id="contactsContainer"></main>
+  </div>
+
+  <!-- ==================== Add / Edit Contact Modal ==================== -->
+  <div class="modal-backdrop" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">Add Contact</h2>
+        <button type="button" class="btn-icon" id="closeModalBtn" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="contactForm">
+        <input type="hidden" id="fieldId" />
+        <div class="form-grid">
+          <div class="form-group full">
+            <label class="form-label" for="fieldName">Full Name *</label>
+            <input type="text" id="fieldName" class="form-input" placeholder="e.g., Jane Doe" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="fieldNote">Label / Note (optional)</label>
+            <input type="text" id="fieldNote" class="form-input" placeholder="e.g., Walnut Creek, Default Amazon" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="fieldCategory">Category</label>
+            <select id="fieldCategory" class="form-select">
+              <option value="Family">Family</option>
+              <option value="Friends">Friends</option>
+              <option value="Personal">Personal</option>
+              <option value="Pickup Location">Pickup Location</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="fieldEmail">Email Address</label>
+            <input type="email" id="fieldEmail" class="form-input" placeholder="name@example.com" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="fieldPhone">Phone Number</label>
+            <input type="tel" id="fieldPhone" class="form-input" placeholder="+1 (555) 123-4567" />
+          </div>
+
+          <div class="form-group full">
+            <label class="form-label" for="fieldStreet">Street Address</label>
+            <input type="text" id="fieldStreet" class="form-input" placeholder="Street, apartment, suite..." />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="fieldCityStateZip">City / State / Postal Code</label>
+            <input type="text" id="fieldCityStateZip" class="form-input" placeholder="e.g., Walnut Creek, CA 94595" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="fieldCountry">Country</label>
+            <input type="text" id="fieldCountry" class="form-input" list="countrySuggestions" placeholder="e.g., United States" />
+            <datalist id="countrySuggestions">
+              <option value="United States"></option>
+              <option value="Ireland"></option>
+              <option value="Colombia"></option>
+              <option value="Canada"></option>
+              <option value="Spain"></option>
+              <option value="United Kingdom"></option>
+              <option value="Luxembourg"></option>
+            </datalist>
+          </div>
+
+          <div class="form-group full">
+            <label class="checkbox-row">
+              <input type="checkbox" id="fieldFavorite" />
+              <span>Mark as Favorite Contact</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveContactBtn">Save Contact</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== Delete Confirmation Modal ==================== -->
+  <div class="modal-backdrop" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-card sm">
+      <div class="modal-header">
+        <h2 class="modal-title" id="deleteModalTitle">Delete Contact</h2>
+      </div>
+      <p style="color: var(--text-secondary); font-size: 0.92rem;">
+        Are you sure you want to remove <strong id="deleteContactName" style="color: var(--text-primary);"></strong> from your directory?
+      </p>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="cancelDeleteBtn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== Toast Container ==================== -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script>
+    /* ==========================================================================
+       Default Contacts Data (38 Pre-Populated Contacts)
+       The marker comments below allow "Download Updated HTML" to cleanly bake
+       your latest contacts directly into a fresh index.html file for GitHub.
+       ========================================================================== */
+    /* __CONTACTS_DATA_START__ */
+    const DEFAULT_CONTACTS = [
+      { id: "c-1", name: "Master Patrick Keely Uchoa", street: "21 Chem de la Fontain", cityStateZip: "Koerich, 8386", country: "Luxembourg", phone: "+352661295359", email: "", category: "Family", note: "Default Amazon", favorite: false, createdAt: 1700000001 },
+      { id: "c-2", name: "Lucy Bautista", street: "1625 Larkin St Apt C", cityStateZip: "San Francisco, CA 94109-3742", country: "United States", phone: "9254052770", email: "", category: "Family", note: "San Francisco • Default Fresh", favorite: false, createdAt: 1700000002 },
+      { id: "c-3", name: "Lucy Bautista", street: "1890 Glen View Dr", cityStateZip: "Walnut Creek, CA 94595-2323", country: "United States", phone: "+19254052770", email: "", category: "Family", note: "Walnut Creek", favorite: false, createdAt: 1700000003 },
+      { id: "c-4", name: "Adriana Chaves P.", street: "Calle 10 #6e-38", cityStateZip: "Cucuta, Norte de Santander 000000", country: "Colombia", phone: "+573003002672", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000004 },
+      { id: "c-5", name: "Amazon Counter at Whole Foods Market", street: "2941 Ygnacio Valley Road", cityStateZip: "Walnut Creek, CA 94598", country: "United States", phone: "", email: "", category: "Pickup Location", note: "Amazon Pickup", favorite: false, createdAt: 1700000005 },
+      { id: "c-6", name: "Amazon Locker - Helicopter", street: "Ross Dress For Less, 1295 S Main St", cityStateZip: "Walnut Creek, CA 94596-5153", country: "United States", phone: "", email: "", category: "Pickup Location", note: "Amazon Locker", favorite: false, createdAt: 1700000006 },
+      { id: "c-7", name: "Angela Byrne", street: "1405 Bonita Ave", cityStateZip: "Berkeley, CA 94709-1908", country: "United States", phone: "+14153708925", email: "", category: "Family", note: "Berkeley", favorite: false, createdAt: 1700000007 },
+      { id: "c-8", name: "Angela Byrne", street: "Tawn Lodge", cityStateZip: "Oranmore, Co. Galway H91 VWA4", country: "Ireland", phone: "0879189800", email: "", category: "Family", note: "Galway", favorite: false, createdAt: 1700000008 },
+      { id: "c-9", name: "Anne Byrne", street: "Cave", cityStateZip: "Clarenbridge, Galway H91 D2WV", country: "Ireland", phone: "+35391796421", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000009 },
+      { id: "c-10", name: "Annett Lucia Bautista", street: "1890 Glen View Dr", cityStateZip: "Walnut Creek, CA 94595", country: "United States", phone: "9254052770", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000010 },
+      { id: "c-11", name: "Brian Byrne", street: "1890 Glen View Dr", cityStateZip: "Walnut Creek, CA 94595-2323", country: "United States", phone: "5104492131", email: "", category: "Family", note: "Walnut Creek", favorite: false, createdAt: 1700000011 },
+      { id: "c-12", name: "Brian Byrne", street: "Calle Fuencarral 17 5D", cityStateZip: "Madrid, Madrid 28004", country: "Spain", phone: "+15104492131", email: "", category: "Family", note: "Madrid", favorite: false, createdAt: 1700000012 },
+      { id: "c-13", name: "Brian Byrne (DO NOT OPEN)", street: "1890 Glen View Dr", cityStateZip: "Walnut Creek, CA 94595-2323", country: "United States", phone: "+15104492131", email: "", category: "Family", note: "DO NOT OPEN", favorite: false, createdAt: 1700000013 },
+      { id: "c-14", name: "Carlos F. Guerrero", street: "Carrera 63AA 42-115 apto 302", cityStateZip: "Medellin, Antioquia", country: "Colombia", phone: "9258183660", email: "", category: "Friends", note: "", favorite: false, createdAt: 1700000014 },
+      { id: "c-15", name: "Christopher Byrne", street: "Ballinleague, Ventry", cityStateZip: "Co. Kerry V92 X497", country: "Ireland", phone: "+353868106433", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000015 },
+      { id: "c-16", name: "Colette Redington", street: "Ramtick, Ballyea", cityStateZip: "Ennis, Clare V95 W6Y2", country: "Ireland", phone: "065-6838094", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000016 },
+      { id: "c-17", name: "Eliana Bautista", street: "1890 Glen View Dr", cityStateZip: "Walnut Creek, CA 94595-2323", country: "United States", phone: "5104492131", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000017 },
+      { id: "c-18", name: "German E. Bautista G", street: "Calle 25 #0b-07 Interior 8", cityStateZip: "Cucuta, Norte de Santander", country: "Colombia", phone: "3115229427", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000018 },
+      { id: "c-19", name: "Klaus Canavan", street: "601-1383 Marinaside Crescent", cityStateZip: "Vancouver, BC V6Z 2W9", country: "Canada", phone: "(604) 376 3550", email: "", category: "Friends", note: "", favorite: false, createdAt: 1700000019 },
+      { id: "c-20", name: "Master Nicolas Byrne", street: "1890 Glen View Dr", cityStateZip: "Walnut Creek, CA 94595-2323", country: "United States", phone: "9258188814", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000020 },
+      { id: "c-21", name: "Master Patrick Keely", street: "611 SW Austin St", cityStateZip: "Seattle, WA 98106-5102", country: "United States", phone: "+1 (206) 351-8135", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000021 },
+      { id: "c-22", name: "Master Ruairi Byrne", street: "Cave", cityStateZip: "Clarenbridge, Galway H91 V63E", country: "Ireland", phone: "+353874044920", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000022 },
+      { id: "c-23", name: "Mella Byrne", street: "6 Chestnut Grove, Caherdavin Lawn", cityStateZip: "Limerick V94 AN8V", country: "Ireland", phone: "+353868353000", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000023 },
+      { id: "c-24", name: "Miss Emma Byrne", street: "1890 Glen View Dr", cityStateZip: "Walnut Creek, CA 94595-2323", country: "United States", phone: "+19259499227", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000024 },
+      { id: "c-25", name: "Miss Rose Byrne", street: "Cave", cityStateZip: "Clarenbridge, Galway H91 V63E", country: "Ireland", phone: "+353874044920", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000025 },
+      { id: "c-26", name: "Mr Jim Redington", street: "5 Golden Manor, Hanwell, Ealing", cityStateZip: "London, W7 3EE", country: "United Kingdom", phone: "+447709999950", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000026 },
+      { id: "c-27", name: "Mr Hilary Byrne, c/o Mr Chris Byrne", street: "Ballinleague, Ventry", cityStateZip: "Co. Kerry V92 X497", country: "Ireland", phone: "+353872618494", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000027 },
+      { id: "c-28", name: "Ms Maggie Doherty", street: "6 Chestnut Grove, Caherdavin Lawn", cityStateZip: "Limerick V94 AN8V", country: "Ireland", phone: "(086) 835 3000", email: "", category: "Friends", note: "", favorite: false, createdAt: 1700000028 },
+      { id: "c-29", name: "Ms Sarah Liz Byrne Bautista", street: "1890 Glen View Dr", cityStateZip: "Walnut Creek, CA 94595-2323", country: "United States", phone: "5104492131", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000029 },
+      { id: "c-30", name: "Ms Triona Byrne", street: "Killeenmunter Lane, Tyrone", cityStateZip: "Kilcolgan, Galway H91 NA4X", country: "Ireland", phone: "+353 87 818 9800", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000030 },
+      { id: "c-31", name: "Nico Byrne", street: "1890 Glen View Dr", cityStateZip: "Walnut Creek, CA 94595-2323", country: "United States", phone: "+9258188814", email: "", category: "Family", note: "Walnut Creek", favorite: false, createdAt: 1700000031 },
+      { id: "c-32", name: "Nico Byrne", street: "655 Gayley Ave", cityStateZip: "Los Angeles, CA 90024-2409", country: "United States", phone: "9258188814", email: "", category: "Family", note: "Los Angeles", favorite: false, createdAt: 1700000032 },
+      { id: "c-33", name: "Nico Byrne", street: "Sigma Alpha Epsilon, 655 Gayley Ave", cityStateZip: "Los Angeles, CA 90024-2409", country: "United States", phone: "19258188814", email: "", category: "Family", note: "Sigma Alpha Epsilon", favorite: false, createdAt: 1700000033 },
+      { id: "c-34", name: "Patrick & Claire Byrne", street: "36 Shannon Drive, Corbally", cityStateZip: "Limerick, 0000", country: "Ireland", phone: "00353868245536", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000034 },
+      { id: "c-35", name: "Pickup and returns at Central Square", street: "1 Central Square", cityStateZip: "Cambridge, MA 02139", country: "United States", phone: "", email: "", category: "Pickup Location", note: "Amazon Pickup", favorite: false, createdAt: 1700000035 },
+      { id: "c-36", name: "Sarah Byrne Bautista", street: "1890 Glen View Dr", cityStateZip: "Walnut Creek, CA 94595-2323", country: "United States", phone: "+19258768654", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000036 },
+      { id: "c-37", name: "Victor Alfonso Bautista", street: "Carrera 16a #86a-64, apto 404", cityStateZip: "Bogota, 110221", country: "Colombia", phone: "3106099050", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000037 },
+      { id: "c-38", name: "Victor Bautista Olarte", street: "Calle 28 # 1-210, Urbanizacion La Rinconada", cityStateZip: "Cucuta, Norte de Santander 000000", country: "Colombia", phone: "3106099050", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000038 }
+    ];
+    /* __CONTACTS_DATA_END__ */
+
+    /* ==========================================================================
+       State & Constants
+       ========================================================================== */
+    const STORAGE_KEY = "personal_contacts_hub_v1";
+    const THEME_KEY = "personal_contacts_hub_theme";
+
+    const COUNTRY_FLAGS = {
+      "United States": "🇺🇸",
+      "Ireland": "🇮🇪",
+      "Colombia": "🇨🇴",
+      "Canada": "🇨🇦",
+      "Spain": "🇪🇸",
+      "United Kingdom": "🇬🇧",
+      "Luxembourg": "🇱🇺",
+      "France": "🇫🇷",
+      "Germany": "🇩🇪",
+      "Italy": "🇮🇹",
+      "Mexico": "🇲🇽",
+      "Australia": "🇦🇺"
+    };
+
+    const AVATAR_GRADIENTS = [
+      "linear-gradient(135deg, #6366f1, #8b5cf6)",
+      "linear-gradient(135deg, #0ea5e9, #2563eb)",
+      "linear-gradient(135deg, #10b981, #059669)",
+      "linear-gradient(135deg, #f59e0b, #ea580c)",
+      "linear-gradient(135deg, #ec4899, #db2777)",
+      "linear-gradient(135deg, #14b8a6, #0d9488)",
+      "linear-gradient(135deg, #8b5cf6, #d946ef)",
+      "linear-gradient(135deg, #3b82f6, #06b6d4)"
+    ];
+
+    let contacts = [];
+    let state = {
+      search: "",
+      country: "All",
+      tab: "all", // all | favorites | people | pickup
+      missingEmailOnly: false,
+      sort: "name-asc",
+      view: "grid" // grid | table
+    };
+    let pendingDeleteId = null;
+
+    /* ==========================================================================
+       DOM References
+       ========================================================================== */
+    const el = {
+      statTotal: document.getElementById("statTotal"),
+      statCountries: document.getElementById("statCountries"),
+      statMissingEmails: document.getElementById("statMissingEmails"),
+      statMissingEmailBtn: document.getElementById("statMissingEmailBtn"),
+      searchInput: document.getElementById("searchInput"),
+      searchClearBtn: document.getElementById("searchClearBtn"),
+      categoryTabs: document.getElementById("categoryTabs"),
+      sortSelect: document.getElementById("sortSelect"),
+      gridViewBtn: document.getElementById("gridViewBtn"),
+      tableViewBtn: document.getElementById("tableViewBtn"),
+      countryPills: document.getElementById("countryPills"),
+      resultsCountText: document.getElementById("resultsCountText"),
+      resetFiltersBtn: document.getElementById("resetFiltersBtn"),
+      contactsContainer: document.getElementById("contactsContainer"),
+      addContactBtn: document.getElementById("addContactBtn"),
+      dataToolsBtn: document.getElementById("dataToolsBtn"),
+      dataToolsMenu: document.getElementById("dataToolsMenu"),
+      downloadHtmlBtn: document.getElementById("downloadHtmlBtn"),
+      exportJsonBtn: document.getElementById("exportJsonBtn"),
+      importJsonBtn: document.getElementById("importJsonBtn"),
+      importJsonFile: document.getElementById("importJsonFile"),
+      exportCsvBtn: document.getElementById("exportCsvBtn"),
+      themeToggleBtn: document.getElementById("themeToggleBtn"),
+      themeIconSun: document.getElementById("themeIconSun"),
+      themeIconMoon: document.getElementById("themeIconMoon"),
+      contactModal: document.getElementById("contactModal"),
+      modalTitle: document.getElementById("modalTitle"),
+      contactForm: document.getElementById("contactForm"),
+      closeModalBtn: document.getElementById("closeModalBtn"),
+      cancelModalBtn: document.getElementById("cancelModalBtn"),
+      fieldId: document.getElementById("fieldId"),
+      fieldName: document.getElementById("fieldName"),
+      fieldNote: document.getElementById("fieldNote"),
+      fieldCategory: document.getElementById("fieldCategory"),
+      fieldEmail: document.getElementById("fieldEmail"),
+      fieldPhone: document.getElementById("fieldPhone"),
+      fieldStreet: document.getElementById("fieldStreet"),
+      fieldCityStateZip: document.getElementById("fieldCityStateZip"),
+      fieldCountry: document.getElementById("fieldCountry"),
+      fieldFavorite: document.getElementById("fieldFavorite"),
+      deleteModal: document.getElementById("deleteModal"),
+      deleteContactName: document.getElementById("deleteContactName"),
+      cancelDeleteBtn: document.getElementById("cancelDeleteBtn"),
+      confirmDeleteBtn: document.getElementById("confirmDeleteBtn"),
+      toastContainer: document.getElementById("toastContainer")
+    };
+
+    /* ==========================================================================
+       Utility Functions
+       ========================================================================== */
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getFlag(country) {
+      return COUNTRY_FLAGS[country] || "🌍";
+    }
+
+    function getInitials(name) {
+      const cleaned = (name || "")
+        .replace(/^(Master|Miss|Mr|Ms|Mrs|Dr)\.?\s+/i, "")
+        .trim();
+      const parts = cleaned.split(/\s+/).filter(Boolean);
+      if (parts.length === 0) return "?";
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function getAvatarGradient(name) {
+      let hash = 0;
+      const str = name || "Contact";
+      for (let i = 0; i < str.length; i++) {
+        hash = str.charCodeAt(i) + ((hash << 5) - hash);
+      }
+      return AVATAR_GRADIENTS[Math.abs(hash) % AVATAR_GRADIENTS.length];
+    }
+
+    function getCategoryClass(category) {
+      const cat = (category || "").toLowerCase();
+      if (cat === "family") return "badge-cat-family";
+      if (cat === "friends") return "badge-cat-friends";
+      if (cat === "personal") return "badge-cat-personal";
+      if (cat === "pickup location") return "badge-cat-pickup";
+      return "badge-cat-other";
+    }
+
+    function formatFullAddress(c) {
+      return [c.street, c.cityStateZip, c.country].filter(Boolean).join(", ");
+    }
+
+    function showToast(message, type = "success") {
+      const toast = document.createElement("div");
+      toast.className = `toast ${type}`;
+      toast.innerHTML = `<span class="toast-dot"></span><span>${escapeHtml(message)}</span>`;
+      el.toastContainer.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(8px)";
+        toast.style.transition = "all 180ms ease";
+        setTimeout(() => toast.remove(), 200);
+      }, 2600);
+    }
+
+    function copyText(text, label = "Copied to clipboard") {
+      if (!text) return;
+      const fallbackCopy = () => {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(label);
+        } catch (err) {
+          showToast("Could not copy text", "danger");
+        }
+        document.body.removeChild(ta);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(label))
+          .catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    /* ==========================================================================
+       Storage & Theme Persistence
+       ========================================================================== */
+    function loadContacts() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            contacts = parsed;
+            return;
+          }
+        }
+      } catch (err) {
+        console.error("Failed to load contacts from localStorage:", err);
+      }
+      contacts = JSON.parse(JSON.stringify(DEFAULT_CONTACTS));
+      saveContacts();
+    }
+
+    function saveContacts() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(contacts));
+      } catch (err) {
+        console.error("Failed to save contacts:", err);
+      }
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem(THEME_KEY);
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const theme = saved || (prefersDark ? "dark" : "light");
+      applyTheme(theme);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem(THEME_KEY, theme);
+      el.themeIconSun.style.display = theme === "dark" ? "block" : "none";
+      el.themeIconMoon.style.display = theme === "dark" ? "none" : "block";
+    }
+
+    /* ==========================================================================
+       Filtering, Sorting & Rendering
+       ========================================================================== */
+    function getFilteredContacts() {
+      const q = state.search.trim().toLowerCase();
+
+      return contacts
+        .filter((c) => {
+          if (state.country !== "All" && (c.country || "Other") !== state.country) return false;
+          if (state.tab === "favorites" && !c.favorite) return false;
+          if (state.tab === "people" && c.category === "Pickup Location") return false;
+          if (state.tab === "pickup" && c.category !== "Pickup Location") return false;
+          if (state.missingEmailOnly && (c.email || "").trim() !== "") return false;
+
+          if (q) {
+            const haystack = [
+              c.name, c.note, c.street, c.cityStateZip, c.country, c.phone, c.email, c.category
+            ].join(" ").toLowerCase();
+            if (!haystack.includes(q)) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => {
+          if (state.sort === "name-asc") return (a.name || "").localeCompare(b.name || "");
+          if (state.sort === "name-desc") return (b.name || "").localeCompare(a.name || "");
+          if (state.sort === "country") {
+            const cmp = (a.country || "").localeCompare(b.country || "");
+            return cmp !== 0 ? cmp : (a.name || "").localeCompare(b.name || "");
+          }
+          if (state.sort === "recent") return (b.createdAt || 0) - (a.createdAt || 0);
+          return 0;
+        });
+    }
+
+    function renderStats() {
+      const uniqueCountries = new Set(contacts.map((c) => c.country).filter(Boolean));
+      const missingEmails = contacts.filter((c) => !(c.email || "").trim()).length;
+
+      el.statTotal.textContent = contacts.length;
+      el.statCountries.textContent = uniqueCountries.size;
+      el.statMissingEmails.textContent = missingEmails;
+      el.statMissingEmailBtn.classList.toggle("active-filter", state.missingEmailOnly);
+    }
+
+    function renderCountryPills() {
+      const counts = {};
+      contacts.forEach((c) => {
+        const country = c.country || "Other";
+        counts[country] = (counts[country] || 0) + 1;
+      });
+
+      const preferredOrder = [
+        "United States", "Ireland", "Colombia", "Canada", "Spain", "United Kingdom", "Luxembourg"
+      ];
+      const allCountries = Object.keys(counts).sort((a, b) => {
+        const ia = preferredOrder.indexOf(a);
+        const ib = preferredOrder.indexOf(b);
+        if (ia !== -1 && ib !== -1) return ia - ib;
+        if (ia !== -1) return -1;
+        if (ib !== -1) return 1;
+        return a.localeCompare(b);
+      });
+
+      if (state.country !== "All" && !counts[state.country]) {
+        state.country = "All";
+      }
+
+      let html = `
+        <button type="button" class="country-pill ${state.country === "All" ? "active" : ""}" data-country="All">
+          <span>🌐 All</span>
+          <span class="pill-count">${contacts.length}</span>
+        </button>
+      `;
+
+      allCountries.forEach((country) => {
+        html += `
+          <button type="button" class="country-pill ${state.country === country ? "active" : ""}" data-country="${escapeHtml(country)}">
+            <span>${getFlag(country)} ${escapeHtml(country)}</span>
+            <span class="pill-count">${counts[country]}</span>
+          </button>
+        `;
+      });
+
+      el.countryPills.innerHTML = html;
+    }
+
+    function renderContacts() {
+      renderStats();
+      renderCountryPills();
+
+      const filtered = getFilteredContacts();
+      const hasActiveFilters =
+        state.search.trim() !== "" ||
+        state.country !== "All" ||
+        state.tab !== "all" ||
+        state.missingEmailOnly;
+
+      el.resultsCountText.textContent =
+        `Showing ${filtered.length} of ${contacts.length} contact${contacts.length === 1 ? "" : "s"}` +
+        (state.missingEmailOnly ? " • Filtered: Missing Email" : "");
+      el.resetFiltersBtn.classList.toggle("visible", hasActiveFilters);
+
+      if (filtered.length === 0) {
+        el.contactsContainer.innerHTML = `
+          <div class="empty-state">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.55">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <h3>No matching contacts found</h3>
+            <p>Try adjusting your search or filter criteria, or add a new contact.</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.view === "grid") {
+        renderGridView(filtered);
+      } else {
+        renderTableView(filtered);
+      }
+    }
+
+    function renderGridView(list) {
+      const cardsHtml = list.map((c) => {
+        const fullAddress = formatFullAddress(c);
+        const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`;
+        const phoneClean = (c.phone || "").replace(/[^\d+]/g, "");
+        const hasEmail = Boolean((c.email || "").trim());
+
+        return `
+          <article class="contact-card" data-id="${escapeHtml(c.id)}">
+            <div class="card-header">
+              <div class="avatar" style="background: ${getAvatarGradient(c.name)}">${escapeHtml(getInitials(c.name))}</div>
+              <div class="card-title-wrap">
+                <h3 class="card-name">${escapeHtml(c.name)}</h3>
+                ${c.note ? `<div class="card-note">${escapeHtml(c.note)}</div>` : ""}
+              </div>
+              <button type="button" class="fav-btn ${c.favorite ? "active" : ""}" data-action="toggle-fav" data-id="${escapeHtml(c.id)}" title="${c.favorite ? "Remove from favorites" : "Add to favorites"}" aria-label="Toggle favorite">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="${c.favorite ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="card-badges">
+              <span class="badge ${getCategoryClass(c.category)}">${escapeHtml(c.category || "Other")}</span>
+              ${c.country ? `<span class="badge badge-country">${getFlag(c.country)} ${escapeHtml(c.country)}</span>` : ""}
+            </div>
+
+            <div class="card-details">
+              ${fullAddress ? `
+                <div class="detail-row">
+                  <svg class="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                  </svg>
+                  <div class="detail-content">
+                    ${c.street ? `<div>${escapeHtml(c.street)}</div>` : ""}
+                    ${c.cityStateZip ? `<div>${escapeHtml(c.cityStateZip)}</div>` : ""}
+                    <div class="address-actions">
+                      <button type="button" class="micro-link" data-action="copy-address" data-value="${escapeHtml(fullAddress)}">Copy Address</button>
+                      <a class="micro-link" href="${mapsUrl}" target="_blank" rel="noopener noreferrer">Open in Maps ↗</a>
+                    </div>
+                  </div>
+                </div>
+              ` : ""}
+
+              ${c.phone ? `
+                <div class="detail-row" style="align-items:center;">
+                  <svg class="detail-icon" style="margin-top:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                  </svg>
+                  <div class="detail-content">
+                    <a class="detail-link" href="tel:${escapeHtml(phoneClean)}">${escapeHtml(c.phone)}</a>
+                  </div>
+                  <button type="button" class="copy-mini-btn" data-action="copy-phone" data-value="${escapeHtml(c.phone)}" title="Copy phone">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                    </svg>
+                  </button>
+                </div>
+              ` : ""}
+
+              <div class="detail-row" style="align-items:center;">
+                <svg class="detail-icon" style="margin-top:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+                </svg>
+                <div class="detail-content">
+                  ${hasEmail
+                    ? `<a class="detail-link" href="mailto:${escapeHtml(c.email)}">${escapeHtml(c.email)}</a>`
+                    : `<button type="button" class="add-email-prompt" data-action="add-email" data-id="${escapeHtml(c.id)}">+ Add email</button>`
+                  }
+                </div>
+                ${hasEmail ? `
+                  <button type="button" class="copy-mini-btn" data-action="copy-email" data-value="${escapeHtml(c.email)}" title="Copy email">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                    </svg>
+                  </button>
+                ` : ""}
+              </div>
+            </div>
+
+            <div class="card-footer">
+              <button type="button" class="card-action-btn" data-action="edit" data-id="${escapeHtml(c.id)}">Edit</button>
+              <button type="button" class="card-action-btn delete" data-action="delete" data-id="${escapeHtml(c.id)}">Delete</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      el.contactsContainer.innerHTML = `<div class="contacts-grid">${cardsHtml}</div>`;
+    }
+
+    function renderTableView(list) {
+      const rowsHtml = list.map((c) => {
+        const fullAddress = formatFullAddress(c);
+        const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`;
+        const phoneClean = (c.phone || "").replace(/[^\d+]/g, "");
+        const hasEmail = Boolean((c.email || "").trim());
+
+        return `
+          <tr>
+            <td>
+              <div class="table-person">
+                <button type="button" class="fav-btn ${c.favorite ? "active" : ""}" data-action="toggle-fav" data-id="${escapeHtml(c.id)}" title="Toggle favorite">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="${c.favorite ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                  </svg>
+                </button>
+                <div class="avatar" style="background: ${getAvatarGradient(c.name)}">${escapeHtml(getInitials(c.name))}</div>
+                <div>
+                  <div style="font-weight:600; color:var(--text-primary);">${escapeHtml(c.name)}</div>
+                  ${c.note ? `<div style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(c.note)}</div>` : ""}
+                </div>
+              </div>
+            </td>
+            <td><span class="badge ${getCategoryClass(c.category)}">${escapeHtml(c.category || "Other")}</span></td>
+            <td>${c.country ? `<span class="badge badge-country">${getFlag(c.country)} ${escapeHtml(c.country)}</span>` : "—"}</td>
+            <td>
+              <div style="max-width:260px;">
+                <div>${escapeHtml(c.street || "")}</div>
+                <div style="font-size:0.8rem; color:var(--text-muted);">${escapeHtml(c.cityStateZip || "")}</div>
+                ${fullAddress ? `<a class="micro-link" href="${mapsUrl}" target="_blank" rel="noopener noreferrer">Maps ↗</a>` : ""}
+              </div>
+            </td>
+            <td>
+              ${c.phone
+                ? `<a class="detail-link" href="tel:${escapeHtml(phoneClean)}">${escapeHtml(c.phone)}</a>`
+                : `<span style="color:var(--text-muted)">—</span>`}
+            </td>
+            <td>
+              ${hasEmail
+                ? `<a class="detail-link" href="mailto:${escapeHtml(c.email)}">${escapeHtml(c.email)}</a>`
+                : `<button type="button" class="add-email-prompt" data-action="add-email" data-id="${escapeHtml(c.id)}">+ Add email</button>`}
+            </td>
+            <td>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="card-action-btn" data-action="edit" data-id="${escapeHtml(c.id)}">Edit</button>
+                <button type="button" class="card-action-btn delete" data-action="delete" data-id="${escapeHtml(c.id)}">Delete</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      el.contactsContainer.innerHTML = `
+        <div class="table-wrap">
+          <table class="contacts-table">
+            <thead>
+              <tr>
+                <th>Contact</th>
+                <th>Category</th>
+                <th>Country</th>
+                <th>Address</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       Modal Logic (Add / Edit / Delete)
+       ========================================================================== */
+    function openContactModal(contact = null, focusField = null) {
+      el.contactForm.reset();
+      if (contact) {
+        el.modalTitle.textContent = "Edit Contact";
+        el.fieldId.value = contact.id;
+        el.fieldName.value = contact.name || "";
+        el.fieldNote.value = contact.note || "";
+        el.fieldCategory.value = contact.category || "Family";
+        el.fieldEmail.value = contact.email || "";
+        el.fieldPhone.value = contact.phone || "";
+        el.fieldStreet.value = contact.street || "";
+        el.fieldCityStateZip.value = contact.cityStateZip || "";
+        el.fieldCountry.value = contact.country || "";
+        el.fieldFavorite.checked = Boolean(contact.favorite);
+      } else {
+        el.modalTitle.textContent = "Add New Contact";
+        el.fieldId.value = "";
+        el.fieldCategory.value = "Family";
+      }
+
+      el.contactModal.classList.add("open");
+      setTimeout(() => {
+        if (focusField === "email") {
+          el.fieldEmail.focus();
+        } else {
+          el.fieldName.focus();
+        }
+      }, 60);
+    }
+
+    function closeContactModal() {
+      el.contactModal.classList.remove("open");
+    }
+
+    function openDeleteModal(contact) {
+      pendingDeleteId = contact.id;
+      el.deleteContactName.textContent = contact.name;
+      el.deleteModal.classList.add("open");
+    }
+
+    function closeDeleteModal() {
+      pendingDeleteId = null;
+      el.deleteModal.classList.remove("open");
+    }
+
+    /* ==========================================================================
+       Data Export / Import & Download Updated HTML
+       ========================================================================== */
+    function triggerDownload(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportJson() {
+      const json = JSON.stringify(contacts, null, 2);
+      triggerDownload(json, "contacts-backup.json", "application/json");
+      showToast("Exported contacts as JSON");
+    }
+
+    function exportCsv() {
+      const headers = ["Name", "Note", "Category", "Email", "Phone", "Street", "City/State/Zip", "Country", "Favorite"];
+      const escapeCsv = (val) => `"${String(val || "").replace(/"/g, '""')}"`;
+      const rows = contacts.map((c) => [
+        c.name, c.note, c.category, c.email, c.phone, c.street, c.cityStateZip, c.country, c.favorite ? "Yes" : "No"
+      ].map(escapeCsv).join(","));
+      const csv = [headers.join(","), ...rows].join("\n");
+      triggerDownload(csv, "contacts-directory.csv", "text/csv;charset=utf-8;");
+      showToast("Exported contacts as CSV");
+    }
+
+    function importJsonFile(file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!Array.isArray(parsed)) throw new Error("Invalid JSON format");
+          contacts = parsed.map((item, idx) => ({
+            id: item.id || `c-imp-${Date.now()}-${idx}`,
+            name: String(item.name || "Unnamed Contact"),
+            street: String(item.street || ""),
+            cityStateZip: String(item.cityStateZip || ""),
+            country: String(item.country || ""),
+            phone: String(item.phone || ""),
+            email: String(item.email || ""),
+            category: String(item.category || "Other"),
+            note: String(item.note || ""),
+            favorite: Boolean(item.favorite),
+            createdAt: Number(item.createdAt) || Date.now()
+          }));
+          saveContacts();
+          renderContacts();
+          showToast(`Imported ${contacts.length} contacts`);
+        } catch (err) {
+          showToast("Invalid JSON file. Please check the format.", "danger");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function downloadUpdatedHtml() {
+      try {
+        // Clone the document so we can strip runtime DOM state cleanly
+        const clone = document.documentElement.cloneNode(true);
+        const cloneContainer = clone.querySelector("#contactsContainer");
+        if (cloneContainer) cloneContainer.innerHTML = "";
+        const cloneToasts = clone.querySelector("#toastContainer");
+        if (cloneToasts) cloneToasts.innerHTML = "";
+        const clonePills = clone.querySelector("#countryPills");
+        if (clonePills) clonePills.innerHTML = "";
+        clone.querySelectorAll(".open").forEach((node) => node.classList.remove("open"));
+
+        // Serialize current contacts safely for inline <script>
+        const serializedContacts = JSON.stringify(contacts, null, 2)
+          .replace(/<\/script>/gi, "<\\/script>");
+
+        const replacementBlock =
+          "/* __CONTACTS_DATA_START__ */\n    const DEFAULT_CONTACTS = " +
+          serializedContacts +
+          ";\n    /* __CONTACTS_DATA_END__ */";
+
+        let htmlSource = "<!DOCTYPE html>\n" + clone.outerHTML;
+        const regex = /\/\* __CONTACTS_DATA_START__ \*\/[\s\S]*?\/\* __CONTACTS_DATA_END__ \*\//;
+
+        if (!regex.test(htmlSource)) {
+          throw new Error("Could not locate contacts data block");
+        }
+
+        htmlSource = htmlSource.replace(regex, replacementBlock);
+        triggerDownload(htmlSource, "index.html", "text/html;charset=utf-8;");
+        showToast("Downloaded updated index.html ready for GitHub!");
+      } catch (err) {
+        console.error(err);
+        showToast("Failed to generate updated HTML", "danger");
+      }
+    }
+
+    /* ==========================================================================
+       Event Listeners
+       ========================================================================== */
+    function bindEvents() {
+      // Theme toggle
+      el.themeToggleBtn.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme");
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+
+      // Add Contact
+      el.addContactBtn.addEventListener("click", () => openContactModal());
+
+      // Data Tools Dropdown
+      el.dataToolsBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isOpen = el.dataToolsMenu.classList.toggle("open");
+        el.dataToolsBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!el.dataToolsMenu.contains(e.target) && e.target !== el.dataToolsBtn) {
+          el.dataToolsMenu.classList.remove("open");
+          el.dataToolsBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      el.downloadHtmlBtn.addEventListener("click", () => {
+        el.dataToolsMenu.classList.remove("open");
+        downloadUpdatedHtml();
+      });
+      el.exportJsonBtn.addEventListener("click", () => {
+        el.dataToolsMenu.classList.remove("open");
+        exportJson();
+      });
+      el.exportCsvBtn.addEventListener("click", () => {
+        el.dataToolsMenu.classList.remove("open");
+        exportCsv();
+      });
+      el.importJsonBtn.addEventListener("click", () => {
+        el.dataToolsMenu.classList.remove("open");
+        el.importJsonFile.value = "";
+        el.importJsonFile.click();
+      });
+      el.importJsonFile.addEventListener("change", (e) => {
+        if (e.target.files && e.target.files[0]) {
+          importJsonFile(e.target.files[0]);
+        }
+      });
+
+      // Missing Emails quick filter toggle
+      el.statMissingEmailBtn.addEventListener("click", () => {
+        state.missingEmailOnly = !state.missingEmailOnly;
+        renderContacts();
+      });
+
+      // Search
+      el.searchInput.addEventListener("input", (e) => {
+        state.search = e.target.value;
+        el.searchClearBtn.classList.toggle("visible", state.search.length > 0);
+        renderContacts();
+      });
+
+      el.searchClearBtn.addEventListener("click", () => {
+        state.search = "";
+        el.searchInput.value = "";
+        el.searchClearBtn.classList.remove("visible");
+        el.searchInput.focus();
+        renderContacts();
+      });
+
+      // Category Tabs
+      el.categoryTabs.addEventListener("click", (e) => {
+        const btn = e.target.closest(".tab-btn");
+        if (!btn) return;
+        state.tab = btn.dataset.tab;
+        el.categoryTabs.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderContacts();
+      });
+
+      // Country Pills
+      el.countryPills.addEventListener("click", (e) => {
+        const pill = e.target.closest(".country-pill");
+        if (!pill) return;
+        state.country = pill.dataset.country;
+        renderContacts();
+      });
+
+      // Sort & View Switcher
+      el.sortSelect.addEventListener("change", (e) => {
+        state.sort = e.target.value;
+        renderContacts();
+      });
+
+      el.gridViewBtn.addEventListener("click", () => {
+        state.view = "grid";
+        el.gridViewBtn.classList.add("active");
+        el.tableViewBtn.classList.remove("active");
+        renderContacts();
+      });
+
+      el.tableViewBtn.addEventListener("click", () => {
+        state.view = "table";
+        el.tableViewBtn.classList.add("active");
+        el.gridViewBtn.classList.remove("active");
+        renderContacts();
+      });
+
+      // Reset Filters
+      el.resetFiltersBtn.addEventListener("click", () => {
+        state.search = "";
+        state.country = "All";
+        state.tab = "all";
+        state.missingEmailOnly = false;
+        el.searchInput.value = "";
+        el.searchClearBtn.classList.remove("visible");
+        el.categoryTabs.querySelectorAll(".tab-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.tab === "all");
+        });
+        renderContacts();
+      });
+
+      // Delegated Contact Card / Table Actions
+      el.contactsContainer.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-action]");
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const id = btn.dataset.id;
+
+        if (action === "copy-address") {
+          copyText(btn.dataset.value, "Address copied!");
+          return;
+        }
+        if (action === "copy-phone") {
+          copyText(btn.dataset.value, "Phone number copied!");
+          return;
+        }
+        if (action === "copy-email") {
+          copyText(btn.dataset.value, "Email address copied!");
+          return;
+        }
+
+        const contact = contacts.find((c) => c.id === id);
+        if (!contact) return;
+
+        if (action === "toggle-fav") {
+          contact.favorite = !contact.favorite;
+          saveContacts();
+          renderContacts();
+          showToast(contact.favorite ? `Starred ${contact.name}` : `Unstarred ${contact.name}`);
+        } else if (action === "edit") {
+          openContactModal(contact);
+        } else if (action === "add-email") {
+          openContactModal(contact, "email");
+        } else if (action === "delete") {
+          openDeleteModal(contact);
+        }
+      });
+
+      // Contact Form Submit
+      el.contactForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const id = el.fieldId.value;
+        const payload = {
+          name: el.fieldName.value.trim(),
+          note: el.fieldNote.value.trim(),
+          category: el.fieldCategory.value,
+          email: el.fieldEmail.value.trim(),
+          phone: el.fieldPhone.value.trim(),
+          street: el.fieldStreet.value.trim(),
+          cityStateZip: el.fieldCityStateZip.value.trim(),
+          country: el.fieldCountry.value.trim(),
+          favorite: el.fieldFavorite.checked
+        };
+
+        if (!payload.name) return;
+
+        if (id) {
+          const idx = contacts.findIndex((c) => c.id === id);
+          if (idx !== -1) {
+            contacts[idx] = { ...contacts[idx], ...payload };
+            showToast(`Updated ${payload.name}`);
+          }
+        } else {
+          contacts.unshift({
+            id: `c-${Date.now()}`,
+            ...payload,
+            createdAt: Date.now()
+          });
+          showToast(`Added ${payload.name}`);
+        }
+
+        saveContacts();
+        closeContactModal();
+        renderContacts();
+      });
+
+      // Modal Close Handlers
+      el.closeModalBtn.addEventListener("click", closeContactModal);
+      el.cancelModalBtn.addEventListener("click", closeContactModal);
+      el.contactModal.addEventListener("click", (e) => {
+        if (e.target === el.contactModal) closeContactModal();
+      });
+
+      el.cancelDeleteBtn.addEventListener("click", closeDeleteModal);
+      el.deleteModal.addEventListener("click", (e) => {
+        if (e.target === el.deleteModal) closeDeleteModal();
+      });
+      el.confirmDeleteBtn.addEventListener("click", () => {
+        if (!pendingDeleteId) return;
+        const target = contacts.find((c) => c.id === pendingDeleteId);
+        contacts = contacts.filter((c) => c.id !== pendingDeleteId);
+        saveContacts();
+        closeDeleteModal();
+        renderContacts();
+        if (target) showToast(`Deleted ${target.name}`, "danger");
+      });
+
+      // Escape key closes modals
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeContactModal();
+          closeDeleteModal();
+          el.dataToolsMenu.classList.remove("open");
+        }
+      });
+    }
+
+    /* ==========================================================================
+       Initialize Application
+       ========================================================================== */
+    function init() {
+      initTheme();
+      loadContacts();
+      bindEvents();
+      renderContacts();
+    }
+
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
