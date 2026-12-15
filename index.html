@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark" data-device="desktop" data-orientation="landscape">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Contact Directory — Personal Contacts Hub</title>
 
   <!-- Optional Google Fonts with clean system fallbacks -->
@@ -12,13 +12,58 @@
 
   <style>
     /* ==========================================================================
-       Design Tokens & Theme Variables (Light & Dark Mode)
+       Design Tokens & Theme Variables (Dark Default + Light Mode)
        ========================================================================== */
     :root {
+      --bg-page: #090e1a;
+      --bg-gradient-1: rgba(99, 102, 241, 0.18);
+      --bg-gradient-2: rgba(14, 165, 233, 0.14);
+      --bg-surface: rgba(17, 25, 45, 0.84);
+      --bg-surface-solid: #11192d;
+      --bg-surface-hover: #192440;
+      --bg-subtle: rgba(30, 41, 59, 0.72);
+      --bg-input: #0d1424;
+
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --border-color: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.26);
+
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --accent-soft: rgba(99, 102, 241, 0.18);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.16);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.16);
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.16);
+
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.36);
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.62);
+
+      --radius-sm: 9px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --radius-full: 9999px;
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      --transition: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+
+      --base-font-size: 15px;
+      --base-line-height: 1.5;
+      --tap-min: 38px;
+    }
+
+    [data-theme="light"] {
       --bg-page: #f4f6fb;
-      --bg-gradient-1: rgba(99, 102, 241, 0.08);
-      --bg-gradient-2: rgba(14, 165, 233, 0.08);
-      --bg-surface: rgba(255, 255, 255, 0.84);
+      --bg-gradient-1: rgba(99, 102, 241, 0.09);
+      --bg-gradient-2: rgba(14, 165, 233, 0.09);
+      --bg-surface: rgba(255, 255, 255, 0.88);
       --bg-surface-solid: #ffffff;
       --bg-surface-hover: #f8fafc;
       --bg-subtle: #eef2f7;
@@ -36,55 +81,14 @@
       --accent-soft: rgba(79, 70, 229, 0.1);
       --danger: #ef4444;
       --danger-soft: rgba(239, 68, 68, 0.1);
-      --warning: #f59e0b;
+      --warning: #d97706;
       --warning-soft: rgba(245, 158, 11, 0.14);
-      --success: #10b981;
+      --success: #059669;
       --success-soft: rgba(16, 185, 129, 0.12);
 
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06), 0 12px 28px rgba(15, 23, 42, 0.05);
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.07);
       --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.18);
-
-      --radius-sm: 8px;
-      --radius-md: 14px;
-      --radius-lg: 18px;
-      --radius-full: 9999px;
-
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --transition: 180ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    [data-theme="dark"] {
-      --bg-page: #0b1120;
-      --bg-gradient-1: rgba(99, 102, 241, 0.16);
-      --bg-gradient-2: rgba(14, 165, 233, 0.12);
-      --bg-surface: rgba(19, 28, 49, 0.82);
-      --bg-surface-solid: #131c31;
-      --bg-surface-hover: #1b2844;
-      --bg-subtle: #1a2540;
-      --bg-input: #0f172a;
-
-      --text-primary: #f1f5f9;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-
-      --border-color: rgba(148, 163, 184, 0.14);
-      --border-strong: rgba(148, 163, 184, 0.25);
-
-      --accent: #6366f1;
-      --accent-hover: #818cf8;
-      --accent-soft: rgba(99, 102, 241, 0.18);
-      --danger: #f87171;
-      --danger-soft: rgba(248, 113, 113, 0.16);
-      --warning: #fbbf24;
-      --warning-soft: rgba(251, 191, 36, 0.16);
-      --success: #34d399;
-      --success-soft: rgba(52, 211, 153, 0.16);
-
-      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
-      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
-      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.6);
     }
 
     /* ==========================================================================
@@ -97,7 +101,9 @@
     }
 
     html {
+      font-size: var(--base-font-size);
       scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
@@ -105,13 +111,15 @@
       background-color: var(--bg-page);
       background-image:
         radial-gradient(circle at 12% 8%, var(--bg-gradient-1), transparent 38%),
-        radial-gradient(circle at 88% 12%, var(--bg-gradient-2), transparent 40%);
+        radial-gradient(circle at 88% 12%, var(--bg-gradient-2), transparent 42%);
       background-attachment: fixed;
       color: var(--text-primary);
-      line-height: 1.5;
+      line-height: var(--base-line-height);
       min-height: 100vh;
       transition: background-color var(--transition), color var(--transition);
       -webkit-font-smoothing: antialiased;
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
     }
 
     button, input, select, textarea {
@@ -124,20 +132,22 @@
       cursor: pointer;
       border: none;
       background: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
     a {
       color: inherit;
       text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
     /* ==========================================================================
-       Layout Container
+       Layout Shell
        ========================================================================== */
     .app-shell {
-      max-width: 1360px;
+      max-width: 1440px;
       margin: 0 auto;
-      padding: 20px 20px 64px;
+      padding: 20px 22px 72px;
     }
 
     /* ==========================================================================
@@ -145,50 +155,50 @@
        ========================================================================== */
     .top-header {
       background: var(--bg-surface);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
-      padding: 20px 24px;
+      padding: 18px 22px;
       box-shadow: var(--shadow-md);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
-      margin-bottom: 20px;
+      gap: 16px;
+      margin-bottom: 18px;
       position: relative;
-      z-index: 30;
+      z-index: 40;
     }
 
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 13px;
     }
 
     .brand-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
       background: linear-gradient(135deg, #4f46e5, #0ea5e9);
       color: #fff;
       display: grid;
       place-items: center;
-      box-shadow: 0 8px 18px rgba(79, 70, 229, 0.3);
+      box-shadow: 0 8px 18px rgba(79, 70, 229, 0.32);
       flex-shrink: 0;
     }
 
     .brand-title {
       font-family: var(--font-display);
-      font-size: 1.45rem;
+      font-size: 1.38rem;
       font-weight: 800;
       letter-spacing: -0.025em;
       line-height: 1.15;
     }
 
     .brand-subtitle {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
       margin-top: 2px;
     }
@@ -196,24 +206,21 @@
     .stats-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 9px;
       align-items: center;
     }
 
     .stat-pill {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
+      gap: 7px;
+      padding: 8px 13px;
+      min-height: var(--tap-min);
       border-radius: var(--radius-md);
       background: var(--bg-subtle);
       border: 1px solid var(--border-color);
       font-size: 0.84rem;
       transition: transform var(--transition), border-color var(--transition), background var(--transition);
-    }
-
-    .stat-pill.clickable {
-      cursor: pointer;
     }
 
     .stat-pill.clickable:hover {
@@ -229,7 +236,7 @@
     .stat-value {
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: var(--text-primary);
     }
 
@@ -242,24 +249,26 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
+      flex-shrink: 0;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       flex-wrap: wrap;
     }
 
     /* ==========================================================================
-       Buttons & Dropdown
+       Buttons, Device Switcher & Dropdowns
        ========================================================================== */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 10px 16px;
+      padding: 0 15px;
+      min-height: var(--tap-min);
       border-radius: var(--radius-md);
       font-weight: 600;
       font-size: 0.88rem;
@@ -268,15 +277,15 @@
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--accent), #6366f1);
+      background: linear-gradient(135deg, var(--accent), #4f46e5);
       color: #ffffff;
-      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.3);
     }
 
     .btn-primary:hover {
       transform: translateY(-1px);
-      box-shadow: 0 8px 22px rgba(79, 70, 229, 0.36);
-      filter: brightness(1.05);
+      box-shadow: 0 8px 22px rgba(79, 70, 229, 0.4);
+      filter: brightness(1.06);
     }
 
     .btn-secondary {
@@ -295,24 +304,47 @@
       color: #ffffff;
     }
 
-    .btn-danger:hover {
-      filter: brightness(1.06);
-    }
-
     .btn-icon {
-      width: 40px;
-      height: 40px;
+      width: var(--tap-min);
+      height: var(--tap-min);
       padding: 0;
       border-radius: var(--radius-md);
       background: var(--bg-surface-solid);
       border: 1px solid var(--border-strong);
       color: var(--text-secondary);
+      display: inline-grid;
+      place-items: center;
+      transition: all var(--transition);
     }
 
     .btn-icon:hover {
       color: var(--text-primary);
       border-color: var(--accent);
       background: var(--bg-surface-hover);
+    }
+
+    .device-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0 12px;
+      min-height: var(--tap-min);
+      border-radius: var(--radius-full);
+      background: var(--accent-soft);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      color: var(--accent-hover);
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all var(--transition);
+    }
+
+    [data-theme="light"] .device-pill-btn {
+      color: var(--accent);
+    }
+
+    .device-pill-btn:hover {
+      border-color: var(--accent);
+      filter: brightness(1.08);
     }
 
     .dropdown {
@@ -323,7 +355,7 @@
       position: absolute;
       right: 0;
       top: calc(100% + 8px);
-      min-width: 245px;
+      min-width: 235px;
       background: var(--bg-surface-solid);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-md);
@@ -332,7 +364,7 @@
       display: none;
       flex-direction: column;
       gap: 2px;
-      z-index: 50;
+      z-index: 60;
       animation: fadeSlideDown 150ms ease-out;
     }
 
@@ -343,9 +375,11 @@
     .dropdown-item {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
       width: 100%;
       padding: 10px 12px;
+      min-height: 40px;
       border-radius: var(--radius-sm);
       font-size: 0.87rem;
       font-weight: 500;
@@ -354,13 +388,37 @@
       transition: background var(--transition);
     }
 
+    .dropdown-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
     .dropdown-item:hover {
       background: var(--bg-subtle);
     }
 
-    .dropdown-item.highlight {
-      color: var(--accent);
+    .dropdown-item.active-option {
+      background: var(--accent-soft);
+      color: var(--accent-hover);
       font-weight: 600;
+    }
+
+    [data-theme="light"] .dropdown-item.active-option {
+      color: var(--accent);
+    }
+
+    .dropdown-item.highlight {
+      color: var(--accent-hover);
+      font-weight: 600;
+    }
+
+    [data-theme="light"] .dropdown-item.highlight {
+      color: var(--accent);
+    }
+
+    .dropdown-item.danger-item {
+      color: var(--danger);
     }
 
     .dropdown-divider {
@@ -370,7 +428,7 @@
     }
 
     /* ==========================================================================
-       Controls Bar (Search, Filters, Sort, View Switcher)
+       Controls Bar & Collapsible Phone Drawer
        ========================================================================== */
     .controls-panel {
       background: var(--bg-surface);
@@ -378,26 +436,33 @@
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
-      padding: 18px 20px;
+      padding: 16px 18px;
       box-shadow: var(--shadow-sm);
-      margin-bottom: 22px;
+      margin-bottom: 18px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
     }
 
     .controls-top {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 11px;
       align-items: center;
       justify-content: space-between;
     }
 
-    .search-box {
-      position: relative;
+    .search-row-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       flex: 1 1 280px;
       min-width: 220px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
     }
 
     .search-box svg {
@@ -411,11 +476,12 @@
 
     .search-input {
       width: 100%;
-      padding: 11px 38px 11px 42px;
+      min-height: var(--tap-min);
+      padding: 10px 38px 10px 42px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-strong);
       background: var(--bg-input);
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       transition: border-color var(--transition), box-shadow var(--transition);
     }
 
@@ -427,21 +493,30 @@
 
     .search-clear {
       position: absolute;
-      right: 10px;
+      right: 9px;
       top: 50%;
       transform: translateY(-50%);
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       display: none;
       align-items: center;
       justify-content: center;
       color: var(--text-muted);
       background: var(--bg-subtle);
+      font-size: 1.1rem;
     }
 
     .search-clear.visible {
       display: flex;
+    }
+
+    .mobile-drawer-toggle {
+      display: none;
+    }
+
+    .controls-collapsible {
+      display: contents;
     }
 
     .controls-right {
@@ -463,6 +538,7 @@
 
     .tab-btn {
       padding: 7px 13px;
+      min-height: calc(var(--tap-min) - 6px);
       border-radius: 10px;
       font-size: 0.84rem;
       font-weight: 600;
@@ -476,12 +552,17 @@
 
     .tab-btn.active {
       background: var(--bg-surface-solid);
-      color: var(--accent);
+      color: var(--accent-hover);
       box-shadow: var(--shadow-sm);
     }
 
+    [data-theme="light"] .tab-btn.active {
+      color: var(--accent);
+    }
+
     .sort-select {
-      padding: 9px 14px;
+      min-height: var(--tap-min);
+      padding: 0 13px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-strong);
       background: var(--bg-input);
@@ -504,8 +585,8 @@
     }
 
     .view-btn {
-      width: 34px;
-      height: 32px;
+      width: 36px;
+      height: calc(var(--tap-min) - 6px);
       display: grid;
       place-items: center;
       border-radius: 9px;
@@ -515,8 +596,12 @@
 
     .view-btn.active {
       background: var(--bg-surface-solid);
-      color: var(--accent);
+      color: var(--accent-hover);
       box-shadow: var(--shadow-sm);
+    }
+
+    [data-theme="light"] .view-btn.active {
+      color: var(--accent);
     }
 
     .country-pills {
@@ -531,12 +616,15 @@
       align-items: center;
       gap: 6px;
       padding: 6px 12px;
+      min-height: 34px;
       border-radius: var(--radius-full);
       font-size: 0.82rem;
       font-weight: 500;
       background: var(--bg-subtle);
       border: 1px solid var(--border-color);
       color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
       transition: all var(--transition);
     }
 
@@ -555,16 +643,16 @@
       font-size: 0.74rem;
       padding: 1px 6px;
       border-radius: var(--radius-full);
-      background: rgba(15, 23, 42, 0.08);
+      background: rgba(255, 255, 255, 0.1);
       font-weight: 600;
     }
 
-    [data-theme="dark"] .country-pill .pill-count {
-      background: rgba(255, 255, 255, 0.1);
+    [data-theme="light"] .country-pill .pill-count {
+      background: rgba(15, 23, 42, 0.08);
     }
 
     .country-pill.active .pill-count {
-      background: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.24);
       color: #ffffff;
     }
 
@@ -576,12 +664,36 @@
       padding: 0 4px;
       font-size: 0.85rem;
       color: var(--text-muted);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .kbd-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .kbd-hint kbd {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-family: inherit;
+      font-size: 0.74rem;
+      color: var(--text-secondary);
     }
 
     .reset-filters-link {
-      color: var(--accent);
+      color: var(--accent-hover);
       font-weight: 600;
       display: none;
+    }
+
+    [data-theme="light"] .reset-filters-link {
+      color: var(--accent);
     }
 
     .reset-filters-link.visible {
@@ -589,12 +701,24 @@
     }
 
     /* ==========================================================================
-       Contacts Grid View
+       Contacts Grid View (Desktop default: 3-4 cols)
        ========================================================================== */
     .contacts-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(335px, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px;
+    }
+
+    @media (min-width: 1320px) {
+      [data-device="desktop"] .contacts-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 1024px) {
+      [data-device="desktop"] .contacts-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     .contact-card {
@@ -603,11 +727,11 @@
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
-      padding: 20px;
+      padding: 18px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
       transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
       position: relative;
     }
@@ -621,21 +745,21 @@
     .card-header {
       display: flex;
       align-items: flex-start;
-      gap: 13px;
+      gap: 12px;
     }
 
     .avatar {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
       display: grid;
       place-items: center;
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: #ffffff;
       flex-shrink: 0;
-      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.14);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.22);
       letter-spacing: 0.02em;
     }
 
@@ -647,7 +771,7 @@
     .card-name {
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: 1.03rem;
+      font-size: 1.02rem;
       color: var(--text-primary);
       line-height: 1.25;
       word-wrap: break-word;
@@ -661,8 +785,8 @@
     }
 
     .fav-btn {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
       display: grid;
       place-items: center;
@@ -671,14 +795,9 @@
       flex-shrink: 0;
     }
 
-    .fav-btn:hover {
+    .fav-btn:hover, .fav-btn.active {
       background: var(--warning-soft);
       color: var(--warning);
-    }
-
-    .fav-btn.active {
-      color: var(--warning);
-      background: var(--warning-soft);
     }
 
     .card-badges {
@@ -694,7 +813,7 @@
       gap: 5px;
       padding: 4px 10px;
       border-radius: var(--radius-full);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
     }
 
@@ -704,17 +823,17 @@
       border: 1px solid var(--border-color);
     }
 
-    .badge-cat-family { background: rgba(99, 102, 241, 0.12); color: #4f46e5; }
-    .badge-cat-friends { background: rgba(16, 185, 129, 0.12); color: #059669; }
-    .badge-cat-personal { background: rgba(14, 165, 233, 0.12); color: #0284c7; }
-    .badge-cat-pickup { background: rgba(245, 158, 11, 0.14); color: #d97706; }
-    .badge-cat-other { background: rgba(100, 116, 139, 0.14); color: #475569; }
+    .badge-cat-family { background: rgba(99, 102, 241, 0.16); color: #a5b4fc; }
+    .badge-cat-friends { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+    .badge-cat-personal { background: rgba(14, 165, 233, 0.16); color: #7dd3fc; }
+    .badge-cat-pickup { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
+    .badge-cat-other { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; }
 
-    [data-theme="dark"] .badge-cat-family { color: #a5b4fc; }
-    [data-theme="dark"] .badge-cat-friends { color: #6ee7b7; }
-    [data-theme="dark"] .badge-cat-personal { color: #7dd3fc; }
-    [data-theme="dark"] .badge-cat-pickup { color: #fcd34d; }
-    [data-theme="dark"] .badge-cat-other { color: #cbd5e1; }
+    [data-theme="light"] .badge-cat-family { color: #4f46e5; }
+    [data-theme="light"] .badge-cat-friends { color: #059669; }
+    [data-theme="light"] .badge-cat-personal { color: #0284c7; }
+    [data-theme="light"] .badge-cat-pickup { color: #d97706; }
+    [data-theme="light"] .badge-cat-other { color: #475569; }
 
     .card-details {
       display: flex;
@@ -727,13 +846,13 @@
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      font-size: 0.87rem;
+      font-size: 0.88rem;
       color: var(--text-secondary);
     }
 
     .detail-icon {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       color: var(--text-muted);
       margin-top: 2px;
       flex-shrink: 0;
@@ -752,7 +871,7 @@
     }
 
     .detail-link:hover {
-      color: var(--accent);
+      color: var(--accent-hover);
     }
 
     .address-actions {
@@ -765,20 +884,22 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      font-size: 0.76rem;
+      font-size: 0.77rem;
       font-weight: 600;
+      color: var(--accent-hover);
+    }
+
+    [data-theme="light"] .micro-link {
       color: var(--accent);
-      transition: opacity var(--transition);
     }
 
     .micro-link:hover {
-      opacity: 0.8;
       text-decoration: underline;
     }
 
     .copy-mini-btn {
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       border-radius: 8px;
       display: grid;
       place-items: center;
@@ -789,27 +910,70 @@
 
     .copy-mini-btn:hover {
       background: var(--bg-subtle);
-      color: var(--accent);
+      color: var(--accent-hover);
     }
 
     .add-email-prompt {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: var(--radius-sm);
-      border: 1px dashed var(--border-strong);
-      color: var(--accent);
+      border: 1px dashed rgba(99, 102, 241, 0.45);
+      color: var(--accent-hover);
       font-size: 0.8rem;
       font-weight: 600;
       background: var(--accent-soft);
       transition: all var(--transition);
     }
 
+    [data-theme="light"] .add-email-prompt {
+      color: var(--accent);
+    }
+
     .add-email-prompt:hover {
       border-style: solid;
       border-color: var(--accent);
-      transform: translateY(-1px);
+    }
+
+    /* Phone Quick-Action Bar (Hidden on Desktop, Shown on Phone) */
+    .phone-quick-bar {
+      display: none;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .quick-action-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 52px;
+      padding: 6px 4px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-size: 0.74rem;
+      font-weight: 600;
+      transition: all var(--transition);
+    }
+
+    .quick-action-pill.disabled {
+      opacity: 0.38;
+      pointer-events: none;
+    }
+
+    .quick-action-pill.accent {
+      background: var(--accent-soft);
+      border-color: rgba(99, 102, 241, 0.35);
+      color: var(--accent-hover);
+    }
+
+    [data-theme="light"] .quick-action-pill.accent {
+      color: var(--accent);
     }
 
     .card-footer {
@@ -824,10 +988,12 @@
     .card-action-btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 5px;
-      padding: 6px 12px;
+      padding: 7px 13px;
+      min-height: 34px;
       border-radius: var(--radius-sm);
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--text-secondary);
       background: var(--bg-subtle);
@@ -835,7 +1001,7 @@
     }
 
     .card-action-btn:hover {
-      color: var(--accent);
+      color: var(--accent-hover);
       background: var(--accent-soft);
     }
 
@@ -861,13 +1027,13 @@
       width: 100%;
       border-collapse: collapse;
       min-width: 920px;
-      font-size: 0.87rem;
+      font-size: 0.88rem;
     }
 
     .contacts-table th {
       text-align: left;
-      padding: 14px 16px;
-      font-size: 0.76rem;
+      padding: 13px 15px;
+      font-size: 0.74rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--text-muted);
@@ -877,7 +1043,7 @@
     }
 
     .contacts-table td {
-      padding: 14px 16px;
+      padding: 13px 15px;
       border-bottom: 1px solid var(--border-color);
       vertical-align: middle;
     }
@@ -904,11 +1070,279 @@
     }
 
     /* ==========================================================================
-       Empty State
+       Floating Action Button (Phone Only)
+       ========================================================================== */
+    .phone-fab {
+      display: none;
+      position: fixed;
+      right: 18px;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #4f46e5);
+      color: #ffffff;
+      box-shadow: 0 10px 28px rgba(79, 70, 229, 0.48);
+      align-items: center;
+      justify-content: center;
+      z-index: 55;
+      transition: transform var(--transition);
+    }
+
+    .phone-fab:active {
+      transform: scale(0.93);
+    }
+
+    /* ==========================================================================
+       ADAPTIVE DEVICE LAYOUTS
+       1) iPad / Tablet (data-device="ipad")
+       ========================================================================== */
+    html[data-device="ipad"] {
+      --base-font-size: 16px;
+      --base-line-height: 1.52;
+      --tap-min: 44px;
+    }
+
+    html[data-device="ipad"] .app-shell {
+      padding: 18px 20px 72px;
+    }
+
+    html[data-device="ipad"][data-orientation="portrait"] .contacts-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    html[data-device="ipad"][data-orientation="landscape"] .contacts-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    html[data-device="ipad"] .contact-card {
+      padding: 20px;
+      gap: 14px;
+    }
+
+    html[data-device="ipad"] .fav-btn,
+    html[data-device="ipad"] .copy-mini-btn {
+      width: 44px;
+      height: 44px;
+    }
+
+    html[data-device="ipad"] .card-action-btn {
+      min-height: 44px;
+      padding: 8px 16px;
+    }
+
+    html[data-device="ipad"] .country-pill {
+      min-height: 40px;
+      padding: 8px 14px;
+    }
+
+    html[data-device="ipad"] .kbd-hint {
+      display: none;
+    }
+
+    /* ==========================================================================
+       2) Phone Layout (data-device="phone")
+       ========================================================================== */
+    html[data-device="phone"] {
+      --base-font-size: 16px;
+      --base-line-height: 1.55;
+      --tap-min: 44px;
+    }
+
+    html[data-device="phone"] .app-shell {
+      padding: 12px 14px calc(92px + env(safe-area-inset-bottom));
+    }
+
+    html[data-device="phone"] .top-header {
+      padding: 14px;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    html[data-device="phone"] .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+    }
+
+    html[data-device="phone"] .brand-title {
+      font-size: 1.18rem;
+    }
+
+    html[data-device="phone"] .brand-subtitle {
+      display: none;
+    }
+
+    html[data-device="phone"] .stats-row {
+      display: none;
+      width: 100%;
+      padding-top: 4px;
+    }
+
+    html[data-device="phone"] .top-header.drawer-open .stats-row {
+      display: flex;
+    }
+
+    html[data-device="phone"] #addContactBtn {
+      display: none;
+    }
+
+    html[data-device="phone"] .phone-fab {
+      display: flex;
+    }
+
+    html[data-device="phone"] .controls-panel {
+      padding: 12px 14px;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    html[data-device="phone"] .search-input,
+    html[data-device="phone"] .form-input,
+    html[data-device="phone"] .form-select,
+    html[data-device="phone"] .sort-select {
+      font-size: 16px; /* Prevents iOS Safari auto-zoom */
+    }
+
+    html[data-device="phone"] .mobile-drawer-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 12px;
+      min-height: 44px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    html[data-device="phone"] .mobile-drawer-toggle.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-hover);
+    }
+
+    html[data-device="phone"] .controls-collapsible {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+
+    html[data-device="phone"] .controls-panel.drawer-open .controls-collapsible {
+      display: flex;
+    }
+
+    html[data-device="phone"] .controls-right {
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    html[data-device="phone"] .category-tabs {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    html[data-device="phone"] .country-pills {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    html[data-device="phone"] .country-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    html[data-device="phone"] .country-pill {
+      min-height: 40px;
+      padding: 8px 14px;
+    }
+
+    html[data-device="phone"] .contacts-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    html[data-device="phone"] .contact-card {
+      padding: 18px 16px;
+      gap: 14px;
+    }
+
+    html[data-device="phone"] .contact-card:hover {
+      transform: none;
+    }
+
+    html[data-device="phone"] .phone-quick-bar {
+      display: grid;
+    }
+
+    html[data-device="phone"] .fav-btn {
+      width: 44px;
+      height: 44px;
+    }
+
+    html[data-device="phone"] .card-action-btn {
+      flex: 1;
+      min-height: 44px;
+    }
+
+    html[data-device="phone"] .kbd-hint {
+      display: none;
+    }
+
+    /* Mobile-stacked Table option on Phone */
+    html[data-device="phone"] .contacts-table {
+      min-width: 0;
+    }
+
+    html[data-device="phone"] .contacts-table thead {
+      display: none;
+    }
+
+    html[data-device="phone"] .contacts-table tr {
+      display: block;
+      padding: 14px;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    html[data-device="phone"] .contacts-table td {
+      display: block;
+      padding: 4px 0;
+      border: none;
+    }
+
+    /* Bottom-sheet modal on Phone */
+    html[data-device="phone"] .modal-backdrop {
+      align-items: flex-end;
+      padding: 0;
+    }
+
+    html[data-device="phone"] .modal-card {
+      max-width: 100%;
+      max-height: 90vh;
+      border-radius: 22px 22px 0 0;
+      padding: 20px 18px calc(22px + env(safe-area-inset-bottom));
+      animation: slideSheetUp 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-device="phone"] .form-grid {
+      grid-template-columns: 1fr;
+    }
+
+    /* ==========================================================================
+       Empty State & Modals
        ========================================================================== */
     .empty-state {
       text-align: center;
-      padding: 64px 20px;
+      padding: 56px 20px;
       background: var(--bg-surface);
       border: 1px dashed var(--border-strong);
       border-radius: var(--radius-lg);
@@ -922,13 +1356,10 @@
       font-size: 1.15rem;
     }
 
-    /* ==========================================================================
-       Modals (Add/Edit & Delete Confirm)
-       ========================================================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(5, 10, 22, 0.65);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       display: none;
@@ -945,7 +1376,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 560px;
+      max-width: 580px;
       max-height: 92vh;
       overflow-y: auto;
       background: var(--bg-surface-solid);
@@ -997,11 +1428,12 @@
 
     .form-input, .form-select {
       width: 100%;
-      padding: 10px 13px;
+      min-height: var(--tap-min);
+      padding: 9px 13px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
       background: var(--bg-input);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       transition: border-color var(--transition), box-shadow var(--transition);
     }
 
@@ -1015,18 +1447,18 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 10px 12px;
+      padding: 11px 13px;
       border-radius: var(--radius-sm);
       background: var(--bg-subtle);
       cursor: pointer;
       user-select: none;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 500;
     }
 
     .checkbox-row input {
-      width: 17px;
-      height: 17px;
+      width: 18px;
+      height: 18px;
       accent-color: var(--accent);
       cursor: pointer;
     }
@@ -1041,17 +1473,23 @@
     }
 
     /* ==========================================================================
-       Toast Notifications
+       Toast Notifications & Animations
        ========================================================================== */
     .toast-container {
       position: fixed;
-      bottom: 22px;
+      bottom: calc(22px + env(safe-area-inset-bottom));
       right: 22px;
       display: flex;
       flex-direction: column;
       gap: 10px;
       z-index: 200;
       pointer-events: none;
+    }
+
+    html[data-device="phone"] .toast-container {
+      left: 14px;
+      right: 14px;
+      bottom: calc(84px + env(safe-area-inset-bottom));
     }
 
     .toast {
@@ -1081,9 +1519,6 @@
     .toast.warning .toast-dot { background: var(--warning); }
     .toast.danger .toast-dot { background: var(--danger); }
 
-    /* ==========================================================================
-       Animations & Responsive
-       ========================================================================== */
     @keyframes fadeIn {
       from { opacity: 0; }
       to { opacity: 1; }
@@ -1092,6 +1527,11 @@
     @keyframes scaleIn {
       from { opacity: 0; transform: scale(0.96) translateY(8px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes slideSheetUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
     }
 
     @keyframes fadeSlideDown {
@@ -1103,23 +1543,15 @@
       from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
     }
-
-    @media (max-width: 768px) {
-      .app-shell { padding: 14px 14px 56px; }
-      .top-header { padding: 16px; }
-      .contacts-grid { grid-template-columns: 1fr; }
-      .form-grid { grid-template-columns: 1fr; }
-      .toast-container { left: 14px; right: 14px; bottom: 14px; }
-    }
   </style>
 </head>
 <body>
   <div class="app-shell">
     <!-- ==================== Top Header ==================== -->
-    <header class="top-header">
+    <header class="top-header" id="topHeader">
       <div class="brand-group">
         <div class="brand-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
             <circle cx="9" cy="7" r="4"/>
             <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
@@ -1130,6 +1562,85 @@
           <h1 class="brand-title">Contact Directory</h1>
           <p class="brand-subtitle">Personal Contacts &amp; Addresses Hub</p>
         </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Device Layout Switcher -->
+        <div class="dropdown">
+          <button type="button" class="device-pill-btn" id="deviceSwitcherBtn" aria-haspopup="true" aria-expanded="false" title="Switch or preview device layout">
+            <span id="deviceSwitcherIcon" aria-hidden="true">🖥️</span>
+            <span id="deviceSwitcherLabel">Auto (Desktop)</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+          <div class="dropdown-menu" id="deviceSwitcherMenu" role="menu">
+            <button type="button" class="dropdown-item active-option" data-device-mode="auto" role="menuitem">
+              <span class="dropdown-item-left"><span>✨</span><span>Auto Detect</span></span>
+              <span id="autoDetectedBadge" style="font-size:0.75rem; color:var(--text-muted);"></span>
+            </button>
+            <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-item" data-device-mode="phone" role="menuitem">
+              <span class="dropdown-item-left"><span>📱</span><span>Phone Layout</span></span>
+            </button>
+            <button type="button" class="dropdown-item" data-device-mode="ipad" role="menuitem">
+              <span class="dropdown-item-left"><span>📲</span><span>iPad / Tablet Layout</span></span>
+            </button>
+            <button type="button" class="dropdown-item" data-device-mode="desktop" role="menuitem">
+              <span class="dropdown-item-left"><span>🖥️</span><span>Desktop Layout</span></span>
+            </button>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="addContactBtn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          Add Contact
+        </button>
+
+        <div class="dropdown">
+          <button type="button" class="btn btn-secondary" id="dataToolsBtn" aria-haspopup="true" aria-expanded="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+            </svg>
+            Data
+          </button>
+          <div class="dropdown-menu" id="dataToolsMenu" role="menu">
+            <button type="button" class="dropdown-item highlight" id="downloadHtmlBtn" role="menuitem">
+              <span class="dropdown-item-left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                <span>Download Updated HTML</span>
+              </span>
+            </button>
+            <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-item" id="exportJsonBtn" role="menuitem">
+              <span class="dropdown-item-left"><span>Export JSON</span></span>
+            </button>
+            <button type="button" class="dropdown-item" id="importJsonBtn" role="menuitem">
+              <span class="dropdown-item-left"><span>Import JSON</span></span>
+            </button>
+            <button type="button" class="dropdown-item" id="exportCsvBtn" role="menuitem">
+              <span class="dropdown-item-left"><span>Export CSV</span></span>
+            </button>
+            <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-item danger-item" id="resetDataBtn" role="menuitem">
+              <span class="dropdown-item-left"><span>Reset to Initial Data</span></span>
+            </button>
+          </div>
+          <input type="file" id="importJsonFile" accept=".json,application/json" style="display:none" />
+        </div>
+
+        <button type="button" class="btn-icon" id="themeToggleBtn" title="Toggle Dark / Light mode" aria-label="Toggle theme">
+          <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
       </div>
 
       <div class="stats-row" aria-label="Directory statistics">
@@ -1149,103 +1660,55 @@
           <span class="stat-label">Missing Emails</span>
         </button>
       </div>
-
-      <div class="header-actions">
-        <button type="button" class="btn btn-primary" id="addContactBtn">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
-          </svg>
-          Add Contact
-        </button>
-
-        <div class="dropdown">
-          <button type="button" class="btn btn-secondary" id="dataToolsBtn" aria-haspopup="true" aria-expanded="false">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
-            </svg>
-            Data
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="6 9 12 15 18 9"/>
-            </svg>
-          </button>
-          <div class="dropdown-menu" id="dataToolsMenu" role="menu">
-            <button type="button" class="dropdown-item highlight" id="downloadHtmlBtn" role="menuitem">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
-              </svg>
-              Download Updated HTML
-            </button>
-            <div class="dropdown-divider"></div>
-            <button type="button" class="dropdown-item" id="exportJsonBtn" role="menuitem">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
-              </svg>
-              Export JSON
-            </button>
-            <button type="button" class="dropdown-item" id="importJsonBtn" role="menuitem">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
-              </svg>
-              Import JSON
-            </button>
-            <button type="button" class="dropdown-item" id="exportCsvBtn" role="menuitem">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/>
-              </svg>
-              Export CSV
-            </button>
-          </div>
-          <input type="file" id="importJsonFile" accept=".json,application/json" style="display:none" />
-        </div>
-
-        <button type="button" class="btn-icon" id="themeToggleBtn" title="Toggle Light / Dark mode" aria-label="Toggle theme">
-          <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
-            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-          </svg>
-          <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-          </svg>
-        </button>
-      </div>
     </header>
 
     <!-- ==================== Controls Bar ==================== -->
-    <section class="controls-panel" aria-label="Search and filter contacts">
+    <section class="controls-panel" id="controlsPanel" aria-label="Search and filter contacts">
       <div class="controls-top">
-        <div class="search-box">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-          </svg>
-          <input type="text" id="searchInput" class="search-input" placeholder="Search name, address, city, country, phone, email, notes..." autocomplete="off" />
-          <button type="button" id="searchClearBtn" class="search-clear" aria-label="Clear search">&times;</button>
+        <div class="search-row-wrap">
+          <div class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" id="searchInput" class="search-input" placeholder="Search name, address, phone, email, country..." autocomplete="off" />
+            <button type="button" id="searchClearBtn" class="search-clear" aria-label="Clear search">&times;</button>
+          </div>
+          <button type="button" class="mobile-drawer-toggle" id="mobileDrawerToggle" aria-expanded="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/>
+            </svg>
+            Filters
+          </button>
         </div>
 
-        <div class="controls-right">
-          <div class="category-tabs" id="categoryTabs" role="tablist">
-            <button type="button" class="tab-btn active" data-tab="all" role="tab">All</button>
-            <button type="button" class="tab-btn" data-tab="favorites" role="tab">Favorites</button>
-            <button type="button" class="tab-btn" data-tab="people" role="tab">People</button>
-            <button type="button" class="tab-btn" data-tab="pickup" role="tab">Pickup Locations</button>
-          </div>
+        <div class="controls-collapsible">
+          <div class="controls-right">
+            <div class="category-tabs" id="categoryTabs" role="tablist">
+              <button type="button" class="tab-btn active" data-tab="all" role="tab">All</button>
+              <button type="button" class="tab-btn" data-tab="favorites" role="tab">Favorites</button>
+              <button type="button" class="tab-btn" data-tab="people" role="tab">People</button>
+              <button type="button" class="tab-btn" data-tab="pickup" role="tab">Pickup / Location</button>
+            </div>
 
-          <select id="sortSelect" class="sort-select" aria-label="Sort contacts">
-            <option value="name-asc">Sort: Name (A–Z)</option>
-            <option value="name-desc">Sort: Name (Z–A)</option>
-            <option value="country">Sort: Country</option>
-            <option value="recent">Sort: Recently Added</option>
-          </select>
+            <select id="sortSelect" class="sort-select" aria-label="Sort contacts">
+              <option value="name-asc">Sort: Name (A–Z)</option>
+              <option value="name-desc">Sort: Name (Z–A)</option>
+              <option value="country">Sort: Country</option>
+              <option value="recent">Sort: Recently Added</option>
+            </select>
 
-          <div class="view-switcher" role="group" aria-label="View mode">
-            <button type="button" class="view-btn active" id="gridViewBtn" title="Grid View" aria-label="Grid View">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
-              </svg>
-            </button>
-            <button type="button" class="view-btn" id="tableViewBtn" title="Table View" aria-label="Table View">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
-              </svg>
-            </button>
+            <div class="view-switcher" role="group" aria-label="View mode">
+              <button type="button" class="view-btn active" id="gridViewBtn" title="Grid View" aria-label="Grid View">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
+                </svg>
+              </button>
+              <button type="button" class="view-btn" id="tableViewBtn" title="Table View" aria-label="Table View">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -1255,13 +1718,27 @@
 
     <!-- ==================== Results Info ==================== -->
     <div class="results-meta">
-      <span id="resultsCountText">Showing 0 contacts</span>
-      <button type="button" id="resetFiltersBtn" class="reset-filters-link">Reset all filters</button>
+      <div>
+        <span id="resultsCountText">Showing 0 contacts</span>
+        <button type="button" id="resetFiltersBtn" class="reset-filters-link" style="margin-left:10px;">Reset filters</button>
+      </div>
+      <div class="kbd-hint" aria-hidden="true">
+        <span><kbd>/</kbd> Search</span>
+        <span><kbd>N</kbd> New Contact</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
     </div>
 
     <!-- ==================== Contacts Container ==================== -->
     <main id="contactsContainer"></main>
   </div>
+
+  <!-- ==================== Phone Floating Add Button ==================== -->
+  <button type="button" class="phone-fab" id="phoneFabBtn" aria-label="Add new contact" title="Add Contact">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+    </svg>
+  </button>
 
   <!-- ==================== Add / Edit Contact Modal ==================== -->
   <div class="modal-backdrop" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -1284,19 +1761,19 @@
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="fieldNote">Label / Note (optional)</label>
-            <input type="text" id="fieldNote" class="form-input" placeholder="e.g., Walnut Creek, Default Amazon" />
-          </div>
-
-          <div class="form-group">
             <label class="form-label" for="fieldCategory">Category</label>
             <select id="fieldCategory" class="form-select">
               <option value="Family">Family</option>
               <option value="Friends">Friends</option>
               <option value="Personal">Personal</option>
-              <option value="Pickup Location">Pickup Location</option>
+              <option value="Pickup / Location">Pickup / Location</option>
               <option value="Other">Other</option>
             </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="fieldNote">Notes / Label</label>
+            <input type="text" id="fieldNote" class="form-input" placeholder="e.g., Walnut Creek, Work" />
           </div>
 
           <div class="form-group">
@@ -1315,7 +1792,7 @@
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="fieldCityStateZip">City / State / Postal Code</label>
+            <label class="form-label" for="fieldCityStateZip">City / State / Postal</label>
             <input type="text" id="fieldCityStateZip" class="form-input" placeholder="e.g., Walnut Creek, CA 94595" />
           </div>
 
@@ -1349,18 +1826,16 @@
     </div>
   </div>
 
-  <!-- ==================== Delete Confirmation Modal ==================== -->
-  <div class="modal-backdrop" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+  <!-- ==================== Confirm Modal (Delete / Reset) ==================== -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
     <div class="modal-card sm">
       <div class="modal-header">
-        <h2 class="modal-title" id="deleteModalTitle">Delete Contact</h2>
+        <h2 class="modal-title" id="confirmModalTitle">Confirm Action</h2>
       </div>
-      <p style="color: var(--text-secondary); font-size: 0.92rem;">
-        Are you sure you want to remove <strong id="deleteContactName" style="color: var(--text-primary);"></strong> from your directory?
-      </p>
+      <p id="confirmModalMessage" style="color: var(--text-secondary); font-size: 0.94rem;"></p>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" id="cancelDeleteBtn">Cancel</button>
-        <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+        <button type="button" class="btn btn-secondary" id="cancelConfirmBtn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="executeConfirmBtn">Confirm</button>
       </div>
     </div>
   </div>
@@ -1370,49 +1845,47 @@
 
   <script>
     /* ==========================================================================
-       Default Contacts Data (38 Pre-Populated Contacts)
-       The marker comments below allow "Download Updated HTML" to cleanly bake
-       your latest contacts directly into a fresh index.html file for GitHub.
+       Embedded Initial Contacts Data (38 Pre-Populated Contacts)
        ========================================================================== */
     /* __CONTACTS_DATA_START__ */
-    const DEFAULT_CONTACTS = [
-      { id: "c-1", name: "Master Patrick Keely Uchoa", street: "21 Chem de la Fontain", cityStateZip: "Koerich, 8386", country: "Luxembourg", phone: "+352661295359", email: "", category: "Family", note: "Default Amazon", favorite: false, createdAt: 1700000001 },
-      { id: "c-2", name: "Lucy Bautista", street: "1625 Larkin St Apt C", cityStateZip: "San Francisco, CA 94109-3742", country: "United States", phone: "9254052770", email: "", category: "Family", note: "San Francisco • Default Fresh", favorite: false, createdAt: 1700000002 },
-      { id: "c-3", name: "Lucy Bautista", street: "1890 Glen View Dr", cityStateZip: "Walnut Creek, CA 94595-2323", country: "United States", phone: "+19254052770", email: "", category: "Family", note: "Walnut Creek", favorite: false, createdAt: 1700000003 },
-      { id: "c-4", name: "Adriana Chaves P.", street: "Calle 10 #6e-38", cityStateZip: "Cucuta, Norte de Santander 000000", country: "Colombia", phone: "+573003002672", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000004 },
-      { id: "c-5", name: "Amazon Counter at Whole Foods Market", street: "2941 Ygnacio Valley Road", cityStateZip: "Walnut Creek, CA 94598", country: "United States", phone: "", email: "", category: "Pickup Location", note: "Amazon Pickup", favorite: false, createdAt: 1700000005 },
-      { id: "c-6", name: "Amazon Locker - Helicopter", street: "Ross Dress For Less, 1295 S Main St", cityStateZip: "Walnut Creek, CA 94596-5153", country: "United States", phone: "", email: "", category: "Pickup Location", note: "Amazon Locker", favorite: false, createdAt: 1700000006 },
-      { id: "c-7", name: "Angela Byrne", street: "1405 Bonita Ave", cityStateZip: "Berkeley, CA 94709-1908", country: "United States", phone: "+14153708925", email: "", category: "Family", note: "Berkeley", favorite: false, createdAt: 1700000007 },
-      { id: "c-8", name: "Angela Byrne", street: "Tawn Lodge", cityStateZip: "Oranmore, Co. Galway H91 VWA4", country: "Ireland", phone: "0879189800", email: "", category: "Family", note: "Galway", favorite: false, createdAt: 1700000008 },
-      { id: "c-9", name: "Anne Byrne", street: "Cave", cityStateZip: "Clarenbridge, Galway H91 D2WV", country: "Ireland", phone: "+35391796421", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000009 },
-      { id: "c-10", name: "Annett Lucia Bautista", street: "1890 Glen View Dr", cityStateZip: "Walnut Creek, CA 94595", country: "United States", phone: "9254052770", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000010 },
-      { id: "c-11", name: "Brian Byrne", street: "1890 Glen View Dr", cityStateZip: "Walnut Creek, CA 94595-2323", country: "United States", phone: "5104492131", email: "", category: "Family", note: "Walnut Creek", favorite: false, createdAt: 1700000011 },
-      { id: "c-12", name: "Brian Byrne", street: "Calle Fuencarral 17 5D", cityStateZip: "Madrid, Madrid 28004", country: "Spain", phone: "+15104492131", email: "", category: "Family", note: "Madrid", favorite: false, createdAt: 1700000012 },
-      { id: "c-13", name: "Brian Byrne (DO NOT OPEN)", street: "1890 Glen View Dr", cityStateZip: "Walnut Creek, CA 94595-2323", country: "United States", phone: "+15104492131", email: "", category: "Family", note: "DO NOT OPEN", favorite: false, createdAt: 1700000013 },
-      { id: "c-14", name: "Carlos F. Guerrero", street: "Carrera 63AA 42-115 apto 302", cityStateZip: "Medellin, Antioquia", country: "Colombia", phone: "9258183660", email: "", category: "Friends", note: "", favorite: false, createdAt: 1700000014 },
-      { id: "c-15", name: "Christopher Byrne", street: "Ballinleague, Ventry", cityStateZip: "Co. Kerry V92 X497", country: "Ireland", phone: "+353868106433", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000015 },
-      { id: "c-16", name: "Colette Redington", street: "Ramtick, Ballyea", cityStateZip: "Ennis, Clare V95 W6Y2", country: "Ireland", phone: "065-6838094", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000016 },
-      { id: "c-17", name: "Eliana Bautista", street: "1890 Glen View Dr", cityStateZip: "Walnut Creek, CA 94595-2323", country: "United States", phone: "5104492131", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000017 },
-      { id: "c-18", name: "German E. Bautista G", street: "Calle 25 #0b-07 Interior 8", cityStateZip: "Cucuta, Norte de Santander", country: "Colombia", phone: "3115229427", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000018 },
-      { id: "c-19", name: "Klaus Canavan", street: "601-1383 Marinaside Crescent", cityStateZip: "Vancouver, BC V6Z 2W9", country: "Canada", phone: "(604) 376 3550", email: "", category: "Friends", note: "", favorite: false, createdAt: 1700000019 },
-      { id: "c-20", name: "Master Nicolas Byrne", street: "1890 Glen View Dr", cityStateZip: "Walnut Creek, CA 94595-2323", country: "United States", phone: "9258188814", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000020 },
+    const INITIAL_CONTACTS = [
+      { id: "c-1", name: "Master Patrick Keely Uchoa", street: "23 Chem de la Fontain", cityStateZip: "Koerich, 8386", country: "Luxembourg", phone: "+352661295359", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000001 },
+      { id: "c-2", name: "Lucy Bautista", street: "1625 Larkin St Apt C", cityStateZip: "San Francisco, CA 94109-3742", country: "United States", phone: "925-405-2770", email: "", category: "Family", note: "San Francisco", favorite: false, createdAt: 1700000002 },
+      { id: "c-3", name: "Adriana Chaves P.", street: "Calle 10 #5e-38", cityStateZip: "Cucuta, Norte de Santander 000000", country: "Colombia", phone: "+573003002672", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000003 },
+      { id: "c-4", name: "Amazon Counter at Whole Foods Market", street: "2941 Ygnacio Valley Road", cityStateZip: "Walnut Creek, CA 94598", country: "United States", phone: "", email: "", category: "Pickup / Location", note: "", favorite: false, createdAt: 1700000004 },
+      { id: "c-5", name: "Amazon Locker - Helicopter (Ross Dress For Less)", street: "1295 S Main St", cityStateZip: "Walnut Creek, CA 94596-5153", country: "United States", phone: "", email: "", category: "Pickup / Location", note: "", favorite: false, createdAt: 1700000005 },
+      { id: "c-6", name: "Angela Byrne", street: "1405 Bonita Ave", cityStateZip: "Berkeley, CA 94709-1908", country: "United States", phone: "+1 415-370-8925", email: "", category: "Family", note: "Berkeley", favorite: false, createdAt: 1700000006 },
+      { id: "c-7", name: "Angela Byrne", street: "Tawn Lodge", cityStateZip: "Oranmore, Co. Galway H91 VWA4", country: "Ireland", phone: "0879189800", email: "", category: "Family", note: "Galway", favorite: false, createdAt: 1700000007 },
+      { id: "c-8", name: "Anne Byrne", street: "Cave", cityStateZip: "Clarenbridge, Galway H91 D2WV", country: "Ireland", phone: "+35391796421", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000008 },
+      { id: "c-9", name: "Annett Lucia Bautista", street: "1890 Glen View Dr", cityStateZip: "Walnut Creek, CA 94595", country: "United States", phone: "925-405-2770", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000009 },
+      { id: "c-10", name: "Brian Byrne", street: "1890 Glen View Dr", cityStateZip: "Walnut Creek, CA 94595-2323", country: "United States", phone: "510-449-2131", email: "", category: "Personal", note: "Walnut Creek", favorite: false, createdAt: 1700000010 },
+      { id: "c-11", name: "Brian Byrne", street: "Calle Fuencarral 17 5D", cityStateZip: "Madrid, Madrid 28004", country: "Spain", phone: "+1 510-449-2131", email: "", category: "Personal", note: "Madrid", favorite: false, createdAt: 1700000011 },
+      { id: "c-12", name: "Brian Byrne (DO NOT OPEN)", street: "1890 Glen View Dr", cityStateZip: "Walnut Creek, CA 94595-2323", country: "United States", phone: "+1 510-449-2131", email: "", category: "Personal", note: "DO NOT OPEN", favorite: false, createdAt: 1700000012 },
+      { id: "c-13", name: "Carlos F. Guerrero", street: "Carrera 63AA 42-115 apto 302", cityStateZip: "Medellin, Antioquia", country: "Colombia", phone: "925-818-8660", email: "", category: "Friends", note: "", favorite: false, createdAt: 1700000013 },
+      { id: "c-14", name: "Christopher Byrne", street: "Ballinleague, Ventry", cityStateZip: "Co. Kerry V92 X497", country: "Ireland", phone: "+353868106433", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000014 },
+      { id: "c-15", name: "Colette Redington", street: "Ramtick, Ballyna", cityStateZip: "Ennis, Clare V95 W6Y2", country: "Ireland", phone: "065-6838084", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000015 },
+      { id: "c-16", name: "Eliana Bautista", street: "1890 Glen View Dr", cityStateZip: "Walnut Creek, CA 94595-2323", country: "United States", phone: "510-449-2131", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000016 },
+      { id: "c-17", name: "German E. Bautista G", street: "Calle 25 #0b-07 interior 8", cityStateZip: "Cucuta, Norte de Santander", country: "Colombia", phone: "3115229427", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000017 },
+      { id: "c-18", name: "Klaus Canavan", street: "601-1383 Marinaside Crescent", cityStateZip: "Vancouver, BC V6Z 2W9", country: "Canada", phone: "(604) 376-3550", email: "", category: "Friends", note: "", favorite: false, createdAt: 1700000018 },
+      { id: "c-19", name: "Lucy Bautista", street: "1890 Glen View Dr", cityStateZip: "Walnut Creek, CA 94595-2323", country: "United States", phone: "+1 925-405-2770", email: "", category: "Family", note: "Walnut Creek", favorite: false, createdAt: 1700000019 },
+      { id: "c-20", name: "Master Nicolas Byrne", street: "1890 Glen View Dr", cityStateZip: "Walnut Creek, CA 94595-2323", country: "United States", phone: "925-818-8814", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000020 },
       { id: "c-21", name: "Master Patrick Keely", street: "611 SW Austin St", cityStateZip: "Seattle, WA 98106-5102", country: "United States", phone: "+1 (206) 351-8135", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000021 },
-      { id: "c-22", name: "Master Ruairi Byrne", street: "Cave", cityStateZip: "Clarenbridge, Galway H91 V63E", country: "Ireland", phone: "+353874044920", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000022 },
-      { id: "c-23", name: "Mella Byrne", street: "6 Chestnut Grove, Caherdavin Lawn", cityStateZip: "Limerick V94 AN8V", country: "Ireland", phone: "+353868353000", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000023 },
-      { id: "c-24", name: "Miss Emma Byrne", street: "1890 Glen View Dr", cityStateZip: "Walnut Creek, CA 94595-2323", country: "United States", phone: "+19259499227", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000024 },
-      { id: "c-25", name: "Miss Rose Byrne", street: "Cave", cityStateZip: "Clarenbridge, Galway H91 V63E", country: "Ireland", phone: "+353874044920", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000025 },
-      { id: "c-26", name: "Mr Jim Redington", street: "5 Golden Manor, Hanwell, Ealing", cityStateZip: "London, W7 3EE", country: "United Kingdom", phone: "+447709999950", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000026 },
-      { id: "c-27", name: "Mr Hilary Byrne, c/o Mr Chris Byrne", street: "Ballinleague, Ventry", cityStateZip: "Co. Kerry V92 X497", country: "Ireland", phone: "+353872618494", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000027 },
-      { id: "c-28", name: "Ms Maggie Doherty", street: "6 Chestnut Grove, Caherdavin Lawn", cityStateZip: "Limerick V94 AN8V", country: "Ireland", phone: "(086) 835 3000", email: "", category: "Friends", note: "", favorite: false, createdAt: 1700000028 },
-      { id: "c-29", name: "Ms Sarah Liz Byrne Bautista", street: "1890 Glen View Dr", cityStateZip: "Walnut Creek, CA 94595-2323", country: "United States", phone: "5104492131", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000029 },
+      { id: "c-22", name: "Master Ruairi Byrne", street: "Cave", cityStateZip: "Clarenbridge, Galway H91 VK3E", country: "Ireland", phone: "+353874044920", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000022 },
+      { id: "c-23", name: "Melia Byrne", street: "6 Chestnut Grove, Caherdavin Lawn", cityStateZip: "Limerick V94 AN8V", country: "Ireland", phone: "+353868353000", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000023 },
+      { id: "c-24", name: "Miss Emma Byrne", street: "1890 Glen View Dr", cityStateZip: "Walnut Creek, CA 94595-2323", country: "United States", phone: "+1 925-949-9227", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000024 },
+      { id: "c-25", name: "Miss Rose Byrne", street: "Cave", cityStateZip: "Clarenbridge, Galway H91 VK3E", country: "Ireland", phone: "+353874044920", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000025 },
+      { id: "c-26", name: "Mr Jim Redington", street: "5 Golden Manor, Hanwell, Ealing", cityStateZip: "London W7 3EE", country: "United Kingdom", phone: "+447709999950", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000026 },
+      { id: "c-27", name: "Mr Hilary Byrne (c/o Mr Chris Byrne)", street: "Ballinleague, Ventry", cityStateZip: "Co. Kerry V92 X497", country: "Ireland", phone: "+353872618484", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000027 },
+      { id: "c-28", name: "Ms Maggie Doherty", street: "6 Chestnut Grove, Caherdavin Lawn", cityStateZip: "Limerick V94 AN8V", country: "Ireland", phone: "(086) 835 3000", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000028 },
+      { id: "c-29", name: "Ms Sarah Liz Byrne Bautista", street: "1890 Glen View Dr", cityStateZip: "Walnut Creek, CA 94595-2323", country: "United States", phone: "510-449-2131", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000029 },
       { id: "c-30", name: "Ms Triona Byrne", street: "Killeenmunter Lane, Tyrone", cityStateZip: "Kilcolgan, Galway H91 NA4X", country: "Ireland", phone: "+353 87 818 9800", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000030 },
-      { id: "c-31", name: "Nico Byrne", street: "1890 Glen View Dr", cityStateZip: "Walnut Creek, CA 94595-2323", country: "United States", phone: "+9258188814", email: "", category: "Family", note: "Walnut Creek", favorite: false, createdAt: 1700000031 },
-      { id: "c-32", name: "Nico Byrne", street: "655 Gayley Ave", cityStateZip: "Los Angeles, CA 90024-2409", country: "United States", phone: "9258188814", email: "", category: "Family", note: "Los Angeles", favorite: false, createdAt: 1700000032 },
-      { id: "c-33", name: "Nico Byrne", street: "Sigma Alpha Epsilon, 655 Gayley Ave", cityStateZip: "Los Angeles, CA 90024-2409", country: "United States", phone: "19258188814", email: "", category: "Family", note: "Sigma Alpha Epsilon", favorite: false, createdAt: 1700000033 },
-      { id: "c-34", name: "Patrick & Claire Byrne", street: "36 Shannon Drive, Corbally", cityStateZip: "Limerick, 0000", country: "Ireland", phone: "00353868245536", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000034 },
-      { id: "c-35", name: "Pickup and returns at Central Square", street: "1 Central Square", cityStateZip: "Cambridge, MA 02139", country: "United States", phone: "", email: "", category: "Pickup Location", note: "Amazon Pickup", favorite: false, createdAt: 1700000035 },
-      { id: "c-36", name: "Sarah Byrne Bautista", street: "1890 Glen View Dr", cityStateZip: "Walnut Creek, CA 94595-2323", country: "United States", phone: "+19258768654", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000036 },
-      { id: "c-37", name: "Victor Alfonso Bautista", street: "Carrera 16a #86a-64, apto 404", cityStateZip: "Bogota, 110221", country: "Colombia", phone: "3106099050", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000037 },
+      { id: "c-31", name: "Nico Byrne", street: "1890 Glen View Dr", cityStateZip: "Walnut Creek, CA 94595-2323", country: "United States", phone: "+1 925-818-8814", email: "", category: "Family", note: "Walnut Creek", favorite: false, createdAt: 1700000031 },
+      { id: "c-32", name: "Nico Byrne", street: "655 Gayley Ave", cityStateZip: "Los Angeles, CA 90024-2409", country: "United States", phone: "925-818-8814", email: "", category: "Family", note: "Los Angeles", favorite: false, createdAt: 1700000032 },
+      { id: "c-33", name: "Nico Byrne (Sigma Alpha Epsilon)", street: "Sigma Alpha Epsilon, 655 Gayley Ave", cityStateZip: "Los Angeles, CA 90024-2409", country: "United States", phone: "+1 925-818-8814", email: "", category: "Family", note: "Sigma Alpha Epsilon", favorite: false, createdAt: 1700000033 },
+      { id: "c-34", name: "Patrick & Claire Byrne", street: "38 Shannon Drive, Corbally", cityStateZip: "Limerick 0000", country: "Ireland", phone: "00353868245536", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000034 },
+      { id: "c-35", name: "Pickup and returns at Central Square", street: "1 Central Square", cityStateZip: "Cambridge, MA 02139", country: "United States", phone: "", email: "", category: "Pickup / Location", note: "", favorite: false, createdAt: 1700000035 },
+      { id: "c-36", name: "Sarah Byrne Bautista", street: "1890 Glen View Dr", cityStateZip: "Walnut Creek, CA 94595-2323", country: "United States", phone: "+1 925-876-8654", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000036 },
+      { id: "c-37", name: "Victor Alfonso Bautista", street: "Carrera 16a #86a-64, apto 404", cityStateZip: "Bogota 110221", country: "Colombia", phone: "3106099050", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000037 },
       { id: "c-38", name: "Victor Bautista Olarte", street: "Calle 28 # 1-210, Urbanizacion La Rinconada", cityStateZip: "Cucuta, Norte de Santander 000000", country: "Colombia", phone: "3106099050", email: "", category: "Family", note: "", favorite: false, createdAt: 1700000038 }
     ];
     /* __CONTACTS_DATA_END__ */
@@ -1420,8 +1893,9 @@
     /* ==========================================================================
        State & Constants
        ========================================================================== */
-    const STORAGE_KEY = "personal_contacts_hub_v1";
+    const STORAGE_KEY = "personal_contacts_hub_v2";
     const THEME_KEY = "personal_contacts_hub_theme";
+    const DEVICE_MODE_KEY = "personal_contacts_hub_device_mode";
 
     const COUNTRY_FLAGS = {
       "United States": "🇺🇸",
@@ -1453,17 +1927,23 @@
     let state = {
       search: "",
       country: "All",
-      tab: "all", // all | favorites | people | pickup
+      tab: "all",
       missingEmailOnly: false,
       sort: "name-asc",
-      view: "grid" // grid | table
+      view: "grid",
+      userChoseView: false,
+      deviceMode: "auto", // auto | phone | ipad | desktop
+      detectedDevice: "desktop"
     };
-    let pendingDeleteId = null;
+    let pendingConfirmAction = null;
 
     /* ==========================================================================
        DOM References
        ========================================================================== */
     const el = {
+      topHeader: document.getElementById("topHeader"),
+      controlsPanel: document.getElementById("controlsPanel"),
+      mobileDrawerToggle: document.getElementById("mobileDrawerToggle"),
       statTotal: document.getElementById("statTotal"),
       statCountries: document.getElementById("statCountries"),
       statMissingEmails: document.getElementById("statMissingEmails"),
@@ -1479,6 +1959,12 @@
       resetFiltersBtn: document.getElementById("resetFiltersBtn"),
       contactsContainer: document.getElementById("contactsContainer"),
       addContactBtn: document.getElementById("addContactBtn"),
+      phoneFabBtn: document.getElementById("phoneFabBtn"),
+      deviceSwitcherBtn: document.getElementById("deviceSwitcherBtn"),
+      deviceSwitcherMenu: document.getElementById("deviceSwitcherMenu"),
+      deviceSwitcherIcon: document.getElementById("deviceSwitcherIcon"),
+      deviceSwitcherLabel: document.getElementById("deviceSwitcherLabel"),
+      autoDetectedBadge: document.getElementById("autoDetectedBadge"),
       dataToolsBtn: document.getElementById("dataToolsBtn"),
       dataToolsMenu: document.getElementById("dataToolsMenu"),
       downloadHtmlBtn: document.getElementById("downloadHtmlBtn"),
@@ -1486,6 +1972,7 @@
       importJsonBtn: document.getElementById("importJsonBtn"),
       importJsonFile: document.getElementById("importJsonFile"),
       exportCsvBtn: document.getElementById("exportCsvBtn"),
+      resetDataBtn: document.getElementById("resetDataBtn"),
       themeToggleBtn: document.getElementById("themeToggleBtn"),
       themeIconSun: document.getElementById("themeIconSun"),
       themeIconMoon: document.getElementById("themeIconMoon"),
@@ -1504,12 +1991,72 @@
       fieldCityStateZip: document.getElementById("fieldCityStateZip"),
       fieldCountry: document.getElementById("fieldCountry"),
       fieldFavorite: document.getElementById("fieldFavorite"),
-      deleteModal: document.getElementById("deleteModal"),
-      deleteContactName: document.getElementById("deleteContactName"),
-      cancelDeleteBtn: document.getElementById("cancelDeleteBtn"),
-      confirmDeleteBtn: document.getElementById("confirmDeleteBtn"),
+      confirmModal: document.getElementById("confirmModal"),
+      confirmModalTitle: document.getElementById("confirmModalTitle"),
+      confirmModalMessage: document.getElementById("confirmModalMessage"),
+      cancelConfirmBtn: document.getElementById("cancelConfirmBtn"),
+      executeConfirmBtn: document.getElementById("executeConfirmBtn"),
       toastContainer: document.getElementById("toastContainer")
     };
+
+    /* ==========================================================================
+       Automatic Device & Orientation Detection
+       ========================================================================== */
+    function detectPhysicalDevice() {
+      const ua = navigator.userAgent || "";
+      const width = window.innerWidth;
+      const isCoarsePointer = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+
+      // 1. iPad / Tablet detection (including modern iPadOS Safari reporting MacIntel)
+      const isIpadOrTablet =
+        /iPad|Tablet|PlayBook|Silk/i.test(ua) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) ||
+        (/Android/i.test(ua) && !/Mobile/i.test(ua)) ||
+        (isCoarsePointer && width >= 600 && width <= 1366);
+
+      if (isIpadOrTablet) return "ipad";
+
+      // 2. Phone detection
+      const isPhone =
+        /iPhone|iPod|Windows Phone/i.test(ua) ||
+        (/Android/i.test(ua) && /Mobile/i.test(ua)) ||
+        width < 640;
+
+      if (isPhone) return "phone";
+
+      // 3. Desktop fallback
+      return "desktop";
+    }
+
+    function updateDeviceLayout() {
+      state.detectedDevice = detectPhysicalDevice();
+      const activeDevice = state.deviceMode === "auto" ? state.detectedDevice : state.deviceMode;
+      const orientation = window.innerHeight >= window.innerWidth ? "portrait" : "landscape";
+
+      document.documentElement.setAttribute("data-device", activeDevice);
+      document.documentElement.setAttribute("data-orientation", orientation);
+
+      // Prefer Card/Grid view automatically on Phone unless user explicitly chose Table
+      if (activeDevice === "phone" && !state.userChoseView && state.view !== "grid") {
+        state.view = "grid";
+        el.gridViewBtn.classList.add("active");
+        el.tableViewBtn.classList.remove("active");
+      }
+
+      const labels = { phone: "Phone", ipad: "iPad", desktop: "Desktop" };
+      const icons = { phone: "📱", ipad: "📲", desktop: "🖥️" };
+
+      el.deviceSwitcherIcon.textContent = icons[activeDevice];
+      el.deviceSwitcherLabel.textContent =
+        state.deviceMode === "auto"
+          ? `Auto (${labels[state.detectedDevice]})`
+          : labels[activeDevice];
+      el.autoDetectedBadge.textContent = labels[state.detectedDevice];
+
+      el.deviceSwitcherMenu.querySelectorAll("[data-device-mode]").forEach((btn) => {
+        btn.classList.toggle("active-option", btn.dataset.deviceMode === state.deviceMode);
+      });
+    }
 
     /* ==========================================================================
        Utility Functions
@@ -1551,12 +2098,20 @@
       if (cat === "family") return "badge-cat-family";
       if (cat === "friends") return "badge-cat-friends";
       if (cat === "personal") return "badge-cat-personal";
-      if (cat === "pickup location") return "badge-cat-pickup";
+      if (cat.includes("pickup")) return "badge-cat-pickup";
       return "badge-cat-other";
     }
 
     function formatFullAddress(c) {
       return [c.street, c.cityStateZip, c.country].filter(Boolean).join(", ");
+    }
+
+    function getMapUrl(address) {
+      const encoded = encodeURIComponent(address);
+      const isApple = /iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent || "");
+      return isApple
+        ? `https://maps.apple.com/?q=${encoded}`
+        : `https://www.google.com/maps/search/?api=1&query=${encoded}`;
     }
 
     function showToast(message, type = "success") {
@@ -1615,7 +2170,7 @@
       } catch (err) {
         console.error("Failed to load contacts from localStorage:", err);
       }
-      contacts = JSON.parse(JSON.stringify(DEFAULT_CONTACTS));
+      contacts = JSON.parse(JSON.stringify(INITIAL_CONTACTS));
       saveContacts();
     }
 
@@ -1629,9 +2184,7 @@
 
     function initTheme() {
       const saved = localStorage.getItem(THEME_KEY);
-      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-      const theme = saved || (prefersDark ? "dark" : "light");
-      applyTheme(theme);
+      applyTheme(saved || "dark");
     }
 
     function applyTheme(theme) {
@@ -1651,8 +2204,8 @@
         .filter((c) => {
           if (state.country !== "All" && (c.country || "Other") !== state.country) return false;
           if (state.tab === "favorites" && !c.favorite) return false;
-          if (state.tab === "people" && c.category === "Pickup Location") return false;
-          if (state.tab === "pickup" && c.category !== "Pickup Location") return false;
+          if (state.tab === "people" && (c.category || "").toLowerCase().includes("pickup")) return false;
+          if (state.tab === "pickup" && !(c.category || "").toLowerCase().includes("pickup")) return false;
           if (state.missingEmailOnly && (c.email || "").trim() !== "") return false;
 
           if (q) {
@@ -1740,7 +2293,7 @@
 
       el.resultsCountText.textContent =
         `Showing ${filtered.length} of ${contacts.length} contact${contacts.length === 1 ? "" : "s"}` +
-        (state.missingEmailOnly ? " • Filtered: Missing Email" : "");
+        (state.missingEmailOnly ? " • Missing Email" : "");
       el.resetFiltersBtn.classList.toggle("visible", hasActiveFilters);
 
       if (filtered.length === 0) {
@@ -1750,7 +2303,7 @@
               <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
             </svg>
             <h3>No matching contacts found</h3>
-            <p>Try adjusting your search or filter criteria, or add a new contact.</p>
+            <p>Try adjusting your search or filters, or add a new contact.</p>
           </div>
         `;
         return;
@@ -1766,9 +2319,10 @@
     function renderGridView(list) {
       const cardsHtml = list.map((c) => {
         const fullAddress = formatFullAddress(c);
-        const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`;
+        const mapsUrl = fullAddress ? getMapUrl(fullAddress) : "";
         const phoneClean = (c.phone || "").replace(/[^\d+]/g, "");
         const hasEmail = Boolean((c.email || "").trim());
+        const copySummary = [c.name, fullAddress, c.phone, c.email].filter(Boolean).join(" | ");
 
         return `
           <article class="contact-card" data-id="${escapeHtml(c.id)}">
@@ -1843,6 +2397,23 @@
               </div>
             </div>
 
+            <!-- Dedicated Phone Quick-Action Bar -->
+            <div class="phone-quick-bar">
+              <a class="quick-action-pill ${c.phone ? "accent" : "disabled"}" href="${c.phone ? `tel:${escapeHtml(phoneClean)}` : "#"}">
+                <span>📞</span><span>Call</span>
+              </a>
+              ${hasEmail
+                ? `<a class="quick-action-pill accent" href="mailto:${escapeHtml(c.email)}"><span>✉️</span><span>Email</span></a>`
+                : `<button type="button" class="quick-action-pill" data-action="add-email" data-id="${escapeHtml(c.id)}"><span>➕</span><span>Email</span></button>`
+              }
+              <a class="quick-action-pill ${fullAddress ? "" : "disabled"}" href="${mapsUrl || "#"}" target="_blank" rel="noopener noreferrer">
+                <span>🗺️</span><span>Map</span>
+              </a>
+              <button type="button" class="quick-action-pill" data-action="copy-all" data-value="${escapeHtml(copySummary)}">
+                <span>📋</span><span>Copy</span>
+              </button>
+            </div>
+
             <div class="card-footer">
               <button type="button" class="card-action-btn" data-action="edit" data-id="${escapeHtml(c.id)}">Edit</button>
               <button type="button" class="card-action-btn delete" data-action="delete" data-id="${escapeHtml(c.id)}">Delete</button>
@@ -1857,7 +2428,7 @@
     function renderTableView(list) {
       const rowsHtml = list.map((c) => {
         const fullAddress = formatFullAddress(c);
-        const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`;
+        const mapsUrl = fullAddress ? getMapUrl(fullAddress) : "";
         const phoneClean = (c.phone || "").replace(/[^\d+]/g, "");
         const hasEmail = Boolean((c.email || "").trim());
 
@@ -1927,7 +2498,7 @@
     }
 
     /* ==========================================================================
-       Modal Logic (Add / Edit / Delete)
+       Modal Logic (Add / Edit / Confirm)
        ========================================================================== */
     function openContactModal(contact = null, focusField = null) {
       el.contactForm.reset();
@@ -1963,15 +2534,17 @@
       el.contactModal.classList.remove("open");
     }
 
-    function openDeleteModal(contact) {
-      pendingDeleteId = contact.id;
-      el.deleteContactName.textContent = contact.name;
-      el.deleteModal.classList.add("open");
+    function openConfirmModal(title, message, confirmLabel, onConfirm) {
+      el.confirmModalTitle.textContent = title;
+      el.confirmModalMessage.textContent = message;
+      el.executeConfirmBtn.textContent = confirmLabel;
+      pendingConfirmAction = onConfirm;
+      el.confirmModal.classList.add("open");
     }
 
-    function closeDeleteModal() {
-      pendingDeleteId = null;
-      el.deleteModal.classList.remove("open");
+    function closeConfirmModal() {
+      pendingConfirmAction = null;
+      el.confirmModal.classList.remove("open");
     }
 
     /* ==========================================================================
@@ -1990,19 +2563,17 @@
     }
 
     function exportJson() {
-      const json = JSON.stringify(contacts, null, 2);
-      triggerDownload(json, "contacts-backup.json", "application/json");
+      triggerDownload(JSON.stringify(contacts, null, 2), "contacts-backup.json", "application/json");
       showToast("Exported contacts as JSON");
     }
 
     function exportCsv() {
-      const headers = ["Name", "Note", "Category", "Email", "Phone", "Street", "City/State/Zip", "Country", "Favorite"];
+      const headers = ["Name", "Note", "Category", "Email", "Phone", "Street", "City/State/Postal", "Country", "Favorite"];
       const escapeCsv = (val) => `"${String(val || "").replace(/"/g, '""')}"`;
       const rows = contacts.map((c) => [
         c.name, c.note, c.category, c.email, c.phone, c.street, c.cityStateZip, c.country, c.favorite ? "Yes" : "No"
       ].map(escapeCsv).join(","));
-      const csv = [headers.join(","), ...rows].join("\n");
-      triggerDownload(csv, "contacts-directory.csv", "text/csv;charset=utf-8;");
+      triggerDownload([headers.join(","), ...rows].join("\n"), "contacts-directory.csv", "text/csv;charset=utf-8;");
       showToast("Exported contacts as CSV");
     }
 
@@ -2037,7 +2608,6 @@
 
     function downloadUpdatedHtml() {
       try {
-        // Clone the document so we can strip runtime DOM state cleanly
         const clone = document.documentElement.cloneNode(true);
         const cloneContainer = clone.querySelector("#contactsContainer");
         if (cloneContainer) cloneContainer.innerHTML = "";
@@ -2045,23 +2615,17 @@
         if (cloneToasts) cloneToasts.innerHTML = "";
         const clonePills = clone.querySelector("#countryPills");
         if (clonePills) clonePills.innerHTML = "";
-        clone.querySelectorAll(".open").forEach((node) => node.classList.remove("open"));
+        clone.querySelectorAll(".open, .drawer-open").forEach((n) => n.classList.remove("open", "drawer-open"));
 
-        // Serialize current contacts safely for inline <script>
-        const serializedContacts = JSON.stringify(contacts, null, 2)
-          .replace(/<\/script>/gi, "<\\/script>");
-
+        const serialized = JSON.stringify(contacts, null, 2).replace(/<\/script>/gi, "<\\/script>");
         const replacementBlock =
-          "/* __CONTACTS_DATA_START__ */\n    const DEFAULT_CONTACTS = " +
-          serializedContacts +
+          "/* __CONTACTS_DATA_START__ */\n    const INITIAL_CONTACTS = " +
+          serialized +
           ";\n    /* __CONTACTS_DATA_END__ */";
 
         let htmlSource = "<!DOCTYPE html>\n" + clone.outerHTML;
         const regex = /\/\* __CONTACTS_DATA_START__ \*\/[\s\S]*?\/\* __CONTACTS_DATA_END__ \*\//;
-
-        if (!regex.test(htmlSource)) {
-          throw new Error("Could not locate contacts data block");
-        }
+        if (!regex.test(htmlSource)) throw new Error("Contacts data markers not found");
 
         htmlSource = htmlSource.replace(regex, replacementBlock);
         triggerDownload(htmlSource, "index.html", "text/html;charset=utf-8;");
@@ -2076,18 +2640,52 @@
        Event Listeners
        ========================================================================== */
     function bindEvents() {
+      // Live device & orientation updates
+      window.addEventListener("resize", updateDeviceLayout);
+      window.addEventListener("orientationchange", updateDeviceLayout);
+
+      // Device Layout Switcher
+      el.deviceSwitcherBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        el.dataToolsMenu.classList.remove("open");
+        const isOpen = el.deviceSwitcherMenu.classList.toggle("open");
+        el.deviceSwitcherBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      el.deviceSwitcherMenu.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-device-mode]");
+        if (!btn) return;
+        state.deviceMode = btn.dataset.deviceMode;
+        localStorage.setItem(DEVICE_MODE_KEY, state.deviceMode);
+        el.deviceSwitcherMenu.classList.remove("open");
+        el.deviceSwitcherBtn.setAttribute("aria-expanded", "false");
+        updateDeviceLayout();
+        renderContacts();
+        showToast(`Layout set to ${el.deviceSwitcherLabel.textContent}`);
+      });
+
+      // Mobile Filters & Stats Drawer Toggle
+      el.mobileDrawerToggle.addEventListener("click", () => {
+        const open = el.controlsPanel.classList.toggle("drawer-open");
+        el.topHeader.classList.toggle("drawer-open", open);
+        el.mobileDrawerToggle.classList.toggle("active", open);
+        el.mobileDrawerToggle.setAttribute("aria-expanded", String(open));
+      });
+
       // Theme toggle
       el.themeToggleBtn.addEventListener("click", () => {
         const current = document.documentElement.getAttribute("data-theme");
         applyTheme(current === "dark" ? "light" : "dark");
       });
 
-      // Add Contact
+      // Add Contact (Header + Phone FAB)
       el.addContactBtn.addEventListener("click", () => openContactModal());
+      el.phoneFabBtn.addEventListener("click", () => openContactModal());
 
       // Data Tools Dropdown
       el.dataToolsBtn.addEventListener("click", (e) => {
         e.stopPropagation();
+        el.deviceSwitcherMenu.classList.remove("open");
         const isOpen = el.dataToolsMenu.classList.toggle("open");
         el.dataToolsBtn.setAttribute("aria-expanded", String(isOpen));
       });
@@ -2096,6 +2694,10 @@
         if (!el.dataToolsMenu.contains(e.target) && e.target !== el.dataToolsBtn) {
           el.dataToolsMenu.classList.remove("open");
           el.dataToolsBtn.setAttribute("aria-expanded", "false");
+        }
+        if (!el.deviceSwitcherMenu.contains(e.target) && !el.deviceSwitcherBtn.contains(e.target)) {
+          el.deviceSwitcherMenu.classList.remove("open");
+          el.deviceSwitcherBtn.setAttribute("aria-expanded", "false");
         }
       });
 
@@ -2117,9 +2719,21 @@
         el.importJsonFile.click();
       });
       el.importJsonFile.addEventListener("change", (e) => {
-        if (e.target.files && e.target.files[0]) {
-          importJsonFile(e.target.files[0]);
-        }
+        if (e.target.files && e.target.files[0]) importJsonFile(e.target.files[0]);
+      });
+      el.resetDataBtn.addEventListener("click", () => {
+        el.dataToolsMenu.classList.remove("open");
+        openConfirmModal(
+          "Reset to Initial Data",
+          "This will replace your current browser-saved contacts with the original 38 contacts. Continue?",
+          "Reset",
+          () => {
+            contacts = JSON.parse(JSON.stringify(INITIAL_CONTACTS));
+            saveContacts();
+            renderContacts();
+            showToast("Directory reset to initial 38 contacts", "warning");
+          }
+        );
       });
 
       // Missing Emails quick filter toggle
@@ -2169,6 +2783,7 @@
 
       el.gridViewBtn.addEventListener("click", () => {
         state.view = "grid";
+        state.userChoseView = true;
         el.gridViewBtn.classList.add("active");
         el.tableViewBtn.classList.remove("active");
         renderContacts();
@@ -2176,6 +2791,7 @@
 
       el.tableViewBtn.addEventListener("click", () => {
         state.view = "table";
+        state.userChoseView = true;
         el.tableViewBtn.classList.add("active");
         el.gridViewBtn.classList.remove("active");
         renderContacts();
@@ -2202,18 +2818,10 @@
         const action = btn.dataset.action;
         const id = btn.dataset.id;
 
-        if (action === "copy-address") {
-          copyText(btn.dataset.value, "Address copied!");
-          return;
-        }
-        if (action === "copy-phone") {
-          copyText(btn.dataset.value, "Phone number copied!");
-          return;
-        }
-        if (action === "copy-email") {
-          copyText(btn.dataset.value, "Email address copied!");
-          return;
-        }
+        if (action === "copy-address") return copyText(btn.dataset.value, "Address copied!");
+        if (action === "copy-phone") return copyText(btn.dataset.value, "Phone number copied!");
+        if (action === "copy-email") return copyText(btn.dataset.value, "Email address copied!");
+        if (action === "copy-all") return copyText(btn.dataset.value, "Contact details copied!");
 
         const contact = contacts.find((c) => c.id === id);
         if (!contact) return;
@@ -2228,7 +2836,17 @@
         } else if (action === "add-email") {
           openContactModal(contact, "email");
         } else if (action === "delete") {
-          openDeleteModal(contact);
+          openConfirmModal(
+            "Delete Contact",
+            `Are you sure you want to remove "${contact.name}" from your directory?`,
+            "Delete",
+            () => {
+              contacts = contacts.filter((c) => c.id !== contact.id);
+              saveContacts();
+              renderContacts();
+              showToast(`Deleted ${contact.name}`, "danger");
+            }
+          );
         }
       });
 
@@ -2277,26 +2895,38 @@
         if (e.target === el.contactModal) closeContactModal();
       });
 
-      el.cancelDeleteBtn.addEventListener("click", closeDeleteModal);
-      el.deleteModal.addEventListener("click", (e) => {
-        if (e.target === el.deleteModal) closeDeleteModal();
+      el.cancelConfirmBtn.addEventListener("click", closeConfirmModal);
+      el.confirmModal.addEventListener("click", (e) => {
+        if (e.target === el.confirmModal) closeConfirmModal();
       });
-      el.confirmDeleteBtn.addEventListener("click", () => {
-        if (!pendingDeleteId) return;
-        const target = contacts.find((c) => c.id === pendingDeleteId);
-        contacts = contacts.filter((c) => c.id !== pendingDeleteId);
-        saveContacts();
-        closeDeleteModal();
-        renderContacts();
-        if (target) showToast(`Deleted ${target.name}`, "danger");
+      el.executeConfirmBtn.addEventListener("click", () => {
+        if (typeof pendingConfirmAction === "function") pendingConfirmAction();
+        closeConfirmModal();
       });
 
-      // Escape key closes modals
+      // Keyboard Shortcuts (Desktop ergonomics)
       document.addEventListener("keydown", (e) => {
+        const tag = (e.target && e.target.tagName || "").toLowerCase();
+        const isTyping = tag === "input" || tag === "textarea" || tag === "select";
+
         if (e.key === "Escape") {
           closeContactModal();
-          closeDeleteModal();
+          closeConfirmModal();
           el.dataToolsMenu.classList.remove("open");
+          el.deviceSwitcherMenu.classList.remove("open");
+          return;
+        }
+
+        if (isTyping || el.contactModal.classList.contains("open") || el.confirmModal.classList.contains("open")) {
+          return;
+        }
+
+        if (e.key === "/") {
+          e.preventDefault();
+          el.searchInput.focus();
+        } else if (e.key.toLowerCase() === "n") {
+          e.preventDefault();
+          openContactModal();
         }
       });
     }
@@ -2306,7 +2936,9 @@
        ========================================================================== */
     function init() {
       initTheme();
+      state.deviceMode = localStorage.getItem(DEVICE_MODE_KEY) || "auto";
       loadContacts();
+      updateDeviceLayout();
       bindEvents();
       renderContacts();
     }
